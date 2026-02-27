@@ -3,4 +3,4 @@ package com.example.lineupgenerator
 
 /**
  */
-class ExampleUnitTest {}
+class LineupViewModelTest {}
