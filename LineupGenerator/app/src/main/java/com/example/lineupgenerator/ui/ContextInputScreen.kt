@@ -37,10 +37,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 @Composable
-fun ContextInputScreen() {
+fun ContextInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit,) {
     val scrollState = rememberScrollState()
 
     Column(modifier = Modifier.
@@ -64,28 +65,34 @@ fun ContextInputScreen() {
         }
         HorizontalDivider(modifier = Modifier.height(1.dp))
 
-        NameLevelPair()
+        NameLevelPair(1, "m", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+        NameLevelPair(2, "m", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+        NameLevelPair(3, "m", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+        NameLevelPair(4, "m", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+        NameLevelPair(5, "m", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+        NameLevelPair(6, "m", players, onPlayerChange)
 
         Text("Women", style = MaterialTheme.typography.titleLarge)
 
-        NameLevelPair()
+        Row(modifier = Modifier.padding(horizontal = 30.dp)) {
+            Text("Name", style = MaterialTheme.typography.titleLarge)
+            Spacer(modifier = Modifier.weight(1f))
+            Text("Level", style = MaterialTheme.typography.titleLarge)
+        }
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+
+        NameLevelPair(7, "f", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+        NameLevelPair(8, "f", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
-        NameLevelPair()
+        NameLevelPair(9, "f", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
+        NameLevelPair(10, "f", players, onPlayerChange)
 
         Button(onClick = {},
             modifier = Modifier.align(Alignment.End).
@@ -96,17 +103,40 @@ fun ContextInputScreen() {
     }
 }
 
-@Preview(showBackground = true)
 @Composable
-fun ContextInputScreenPreview() {
-    LineupGeneratorTheme{
-        ContextInputScreen()
+fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange: (Player) -> Unit){
+    val currentPlayer = players.find { it.id == id } ?: Player(id, "", 1, gender)
+
+    Row(modifier = Modifier.padding(horizontal = 30.dp)) {
+        TextField(
+            value = currentPlayer.name,
+            onValueChange = { newName ->
+                onPlayerChange(currentPlayer.copy(name = newName))
+            },
+            placeholder = { Text("Enter Name")},
+            shape = MaterialTheme.shapes.medium,
+            modifier = Modifier.width(190.dp),
+            colors = TextFieldDefaults.colors(
+                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
+
+                focusedIndicatorColor = Color.Transparent,
+                unfocusedIndicatorColor = Color.Transparent,
+                disabledIndicatorColor = Color.Transparent
+            )
+        )
+        Spacer(modifier = Modifier.weight(1f))
+        LevelDropdown(
+            currentLevel = currentPlayer.level,
+            onLevelSelected = { newLevel ->
+                onPlayerChange(currentPlayer.copy(level = newLevel))
+            })
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LevelDropdown() {
+fun LevelDropdown(currentLevel: Int, onLevelSelected: (Int) -> Unit) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
@@ -116,13 +146,15 @@ fun LevelDropdown() {
         Row(
             modifier = Modifier
                 .menuAnchor(MenuAnchorType.PrimaryNotEditable)
-                .border(1.dp, MaterialTheme.colorScheme.outline, MaterialTheme.shapes.small)
+                .border(1.dp, MaterialTheme.colorScheme.outline,
+                    MaterialTheme.shapes.small
+                )
                 .padding(horizontal = 16.dp, vertical = 18.dp)
                 .clickable { expanded = true },
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Text(text = "1", style = MaterialTheme.typography.bodyLarge)
+            Text(text = currentLevel.toString(), style = MaterialTheme.typography.bodyLarge)
             Icon(
                 imageVector = Icons.Default.ArrowDropDown,
                 contentDescription = null,
@@ -138,34 +170,12 @@ fun LevelDropdown() {
                 DropdownMenuItem(
                     text = { Text(text = number.toString()) },
                     onClick = {
+                        onLevelSelected(number)
                         expanded = false
                     },
                     contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
                 )
             }
         }
-    }
-}
-
-@Composable
-fun NameLevelPair(){
-    Row(modifier = Modifier.padding(horizontal = 30.dp)) {
-        TextField(
-            value = "",
-            onValueChange = {},
-            placeholder = { Text("Enter Name")},
-            shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.width(190.dp),
-            colors = TextFieldDefaults.colors(
-                focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-                unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
-
-                focusedIndicatorColor = Color.Transparent,
-                unfocusedIndicatorColor = Color.Transparent,
-                disabledIndicatorColor = Color.Transparent
-            )
-        )
-        Spacer(modifier = Modifier.weight(1f))
-        LevelDropdown()
     }
 }
