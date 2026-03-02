@@ -1,7 +1,8 @@
 package com.example.lineupgenerator.data
 
 data class AppUiState (
-    val players: List<Player> = emptyList()
+    val players: List<Player> = emptyList(),
+    val teamDetails: TeamDetails
 )
 
 data class Player(
@@ -9,4 +10,10 @@ data class Player(
     val name: String,
     val level: Int,
     val gender: String
+)
+
+data class TeamDetails(
+    val ownTeamContext: String,
+    val opponentsTeamContext: String,
+    val gameFocus: String
 )
