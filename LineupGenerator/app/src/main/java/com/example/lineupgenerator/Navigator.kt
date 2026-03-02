@@ -18,6 +18,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.example.lineupgenerator.data.AppUiState
 import com.example.lineupgenerator.data.Player
+import com.example.lineupgenerator.data.TeamDetails
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 class Navigator : ComponentActivity() {
@@ -29,7 +30,8 @@ class Navigator : ComponentActivity() {
                 val navController = rememberNavController()
                 var uiState by remember { mutableStateOf(AppUiState(
                     players = (1..6).map { Player(it, "", 1, "m") } +
-                            (7..10).map { Player(it, "", 1, "f") }
+                            (7..10).map { Player(it, "", 1, "f") },
+                    teamDetails = TeamDetails("", "", "")
                 )) }
 
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
