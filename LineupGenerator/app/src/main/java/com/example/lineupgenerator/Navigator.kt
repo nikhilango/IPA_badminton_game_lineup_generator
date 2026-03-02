@@ -12,7 +12,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import com.example.lineupgenerator.ui.ContextInputScreen
+import com.example.lineupgenerator.ui.PlayerInputScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -35,11 +35,11 @@ class Navigator : ComponentActivity() {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     NavHost(
                         navController = navController,
-                        startDestination = "contextInput",
+                        startDestination = "playerInput",
                         modifier = Modifier.padding(innerPadding)
                     ){
-                        composable(route = "contextInput") {
-                            ContextInputScreen(
+                        composable(route = "playerInput") {
+                            PlayerInputScreen(
                                 players = uiState.players,
                                 onPlayerChange = { updatedPlayer ->
                                     val newPlayerList = uiState.players.map {
