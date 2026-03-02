@@ -1,5 +1,6 @@
 package com.example.lineupgenerator.ui
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -21,29 +22,28 @@ import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 @Composable
 fun ContextInputScreen() {
-    Column(modifier = Modifier.fillMaxSize().padding(all = 16.dp).statusBarsPadding()) {
+    Column(modifier = Modifier.fillMaxSize().padding(all = 16.dp).statusBarsPadding(),
+        verticalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
         Text("Lineup Generator",
             style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.align(Alignment.CenterHorizontally)
         )
-        Spacer(modifier = Modifier.height(15.dp))
         Text("Enter Players", style = MaterialTheme.typography.headlineSmall)
-        Spacer(modifier = Modifier.height(15.dp))
 
         Text("Men", style = MaterialTheme.typography.titleLarge)
 
-        Row(modifier = Modifier.padding(horizontal = 30.dp, vertical = 15.dp)) {
+        Row(modifier = Modifier.padding(horizontal = 30.dp)) {
             Text("Name", style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.weight(1f))
             Text("Level", style = MaterialTheme.typography.titleLarge)
         }
         HorizontalDivider(modifier = Modifier.height(1.dp))
 
-        Spacer(modifier = Modifier.height(15.dp))
 
         Text("Women", style = MaterialTheme.typography.titleLarge)
 
-        Row(modifier = Modifier.padding(horizontal = 30.dp, vertical = 15.dp)) {
+        Row(modifier = Modifier.padding(horizontal = 30.dp)) {
             Text("Name", style = MaterialTheme.typography.titleLarge)
             Spacer(modifier = Modifier.weight(1f))
             Text("Level", style = MaterialTheme.typography.titleLarge)
@@ -52,7 +52,7 @@ fun ContextInputScreen() {
 
         Button(onClick = {},
             modifier = Modifier.align(Alignment.End).
-            padding(horizontal = 15.dp, vertical = 30.dp)
+            padding(horizontal = 15.dp, vertical = 15.dp)
         ) {
             Text("Next")
         }
