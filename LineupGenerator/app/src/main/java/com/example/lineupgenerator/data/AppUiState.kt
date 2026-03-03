@@ -17,3 +17,7 @@ data class TeamDetails(
     val opponentsTeamContext: String,
     val gameFocus: String
 )
+
+data class AppData(
+    val response: String
+)
