@@ -29,10 +29,12 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.lineupgenerator.data.AppData
 import com.example.lineupgenerator.data.AppUiState
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.TeamDetails
 import com.example.lineupgenerator.ui.ContextInputScreen
+import com.example.lineupgenerator.ui.ResultScreen
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 class Navigator : ComponentActivity() {
@@ -45,7 +47,8 @@ class Navigator : ComponentActivity() {
                 var uiState by remember { mutableStateOf(AppUiState(
                     players = (1..6).map { Player(it, "", 1, "m") } +
                             (7..10).map { Player(it, "", 1, "f") },
-                    teamDetails = TeamDetails("", "", "")
+                    teamDetails = TeamDetails("", "", ""),
+                    appData = AppData("")
                 )) }
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
@@ -62,7 +65,7 @@ class Navigator : ComponentActivity() {
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
                             // left buttons
-                            if (currentRoute == "contextInput") {
+                            if (currentRoute == "contextInput" || currentRoute == "result") {
                                 Button(onClick = { navController.popBackStack() }) {
                                     Text("Back")
                                 }
@@ -76,7 +79,7 @@ class Navigator : ComponentActivity() {
                                     Text("Next")
                                 }
                             } else if (currentRoute == "contextInput") {
-                                Button(onClick = {}) {
+                                Button(onClick = { navController.navigate("result") }) {
                                     Text("Generate")
                                 }
                             }
@@ -105,6 +108,11 @@ class Navigator : ComponentActivity() {
                                 onTeamDetailsChange = { updatedTeamDetails ->
                                     uiState = uiState.copy(teamDetails = updatedTeamDetails)
                                 }
+                            )
+                        }
+                        composable(route = "result") {
+                            ResultScreen(
+                                response = uiState.appData.response
                             )
                         }
                     }

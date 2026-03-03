@@ -1,7 +1,15 @@
 package com.example.lineupgenerator.ui
 
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -23,6 +31,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -31,8 +41,8 @@ import com.example.lineupgenerator.R
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 @Composable
-fun ResultScreen() {
-    var isLoading by remember { mutableStateOf(false) }
+fun ResultScreen(response: String) {
+    var isLoading by remember { mutableStateOf(true) }
     Column(modifier = Modifier
         .fillMaxSize()
         .padding(all = 15.dp),
@@ -119,7 +129,7 @@ fun ResultScreen() {
 @Composable
 fun ResultScreenPreview() {
     LineupGeneratorTheme {
-        ResultScreen()
+        ResultScreen("")
     }
 }
 
@@ -137,12 +147,42 @@ fun SkeletonComponents() {
     ){
         (1..7).forEach {
             Surface(
-                color = MaterialTheme.colorScheme.secondaryContainer,
                 shape = MaterialTheme.shapes.medium,
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(titleHeight)
-            ) {}
+            ) {
+                Box(modifier = Modifier.fillMaxSize().background(shimmerEffect()))
+            }
         }
     }
+}
+
+@Composable
+fun shimmerEffect(): Brush {
+    // 1. Setup the infinite transition for the animation
+    val transition = rememberInfiniteTransition(label = "shimmer")
+    val translateAnim by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1000f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(durationMillis = 1200, easing = LinearEasing),
+            repeatMode = RepeatMode.Restart
+        ),
+        label = "shimmer_offset"
+    )
+
+    // 2. Create the brush using your theme's colors
+    val shimmerColors = listOf(
+        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.2f),
+        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
+    )
+
+    val brush = Brush.linearGradient(
+        colors = shimmerColors,
+        start = Offset.Zero,
+        end = Offset(x = translateAnim, y = translateAnim)
+    )
+    return brush
 }
