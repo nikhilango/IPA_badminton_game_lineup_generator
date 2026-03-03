@@ -15,7 +15,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -39,7 +38,7 @@ import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.Player
 
 @Composable
-fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit, onNavigateToContextInput: () -> Unit) {
+fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit) {
     val scrollState = rememberScrollState()
 
     Column(modifier = Modifier.
@@ -91,15 +90,6 @@ fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit, o
         NameLevelPair(9, "f", players, onPlayerChange)
         HorizontalDivider(modifier = Modifier.height(1.dp))
         NameLevelPair(10, "f", players, onPlayerChange)
-
-        Button(onClick = {
-            onNavigateToContextInput()
-        },
-            modifier = Modifier.align(Alignment.End).
-            padding(horizontal = 15.dp, vertical = 15.dp)
-        ) {
-            Text("Next")
-        }
     }
 }
 
