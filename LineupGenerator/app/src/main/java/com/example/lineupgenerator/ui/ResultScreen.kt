@@ -1,5 +1,6 @@
 package com.example.lineupgenerator.ui
 
+import android.util.Log
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -44,20 +45,69 @@ import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
-
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.Serializable
 @Composable
 fun ResultScreen(response: String) {
     var isLoading by remember { mutableStateOf(true) }
-    var aiResponse by remember { mutableStateOf<String?>(null) }
+    var jsonResponse by remember {
+        mutableStateOf(
+            LineupResponse(
+                lineups = emptyList(),
+                tips = ""
+            )
+        )
+    }
     val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-        .generativeModel("gemini-2.5-flash-lite")
-    val prompt = "Hello how are you doing today?"
+        .generativeModel("gemini-2.0-flash")
+    val prompt = """
+    Return a JSON object only. No prose, no markdown formatting.
+    Fill out random names into each badminton game category
+    only enter the first names and if two players have to be inserted,
+    separate them with a comma and space
+    
+    MS1-3 is mens singles
+    WS is women's singles
+    MD is men's doubles
+    XD is mixed doubles
+    for doubles please insert two names and not one
+    
+    Structure:
+    {
+      "lineups": [
+        { "type": "MS1", "player": "Insert player name here" },
+        { "type": "MS2", "player": "Insert player name here" },
+        { "type": "MS3", "player": "Insert player name here" },
+        { "type": "WS",  "player": "Insert player name here" },
+        { "type": "MD",  "player": "Insert player names here" },
+        { "type": "WD",  "player": "Insert player names here" },
+        { "type": "XD",  "player": "Insert player names here" }
+      ],
+      "tips": "Add any random badminton tip"
+    }
+    """.trimIndent()
+    var jsonString = ""
     LaunchedEffect(Unit) {
         try {
             isLoading = true
-            aiResponse = model.generateContent(prompt).text
+            // jsonString = model.generateContent(prompt).text ?: ""
+            jsonString = """
+            {
+              "lineups": [
+                { "type": "MS1", "player": "Reus" },
+                { "type": "MS2", "player": "De Bruyne" },
+                { "type": "MS3", "player": "Modric" },
+                { "type": "WS",  "player": "Putellas" },
+                { "type": "MD",  "player": "Haaland, Mbappé" },
+                { "type": "WD",  "player": "Bonmatí, Bronze" },
+                { "type": "XD",  "player": "Bellingham, Williamson" }
+              ],
+              "tips": "Focus on high clears to the backcourt to reset the rally. Ensure the MD pair maintains a front and back formation during attacks to maximize smash angles."
+            }
+            """.trimIndent()
+            jsonResponse = parseResponse(jsonString)
         } catch (e: Exception) {
-            aiResponse = e.message
+            Log.e("AI_DEBUG", "Gemini failed: ${e.message}", e)
         } finally {
             isLoading = false
         }
@@ -101,14 +151,9 @@ fun ResultScreen(response: String) {
                     modifier = Modifier.padding(start = 70.dp),
                     verticalArrangement = Arrangement.spacedBy(15.dp)
                 ){
-                    // replace with generated data
-                    Text("", style = MaterialTheme.typography.titleLarge)
-                    Text("", style = MaterialTheme.typography.titleLarge)
-                    Text("", style = MaterialTheme.typography.titleLarge)
-                    Text("", style = MaterialTheme.typography.titleLarge)
-                    Text("", style = MaterialTheme.typography.titleLarge)
-                    Text("", style = MaterialTheme.typography.titleLarge)
-                    Text("", style = MaterialTheme.typography.titleLarge)
+                    for(assignment in jsonResponse.lineups) {
+                        Text(assignment.player, style = MaterialTheme.typography.titleLarge)
+                    }
                 }
             }
         }
@@ -139,7 +184,7 @@ fun ResultScreen(response: String) {
                         .verticalScroll(rememberScrollState())
                 ) {
                     Text(
-                        text = aiResponse ?: "No tips", // replace with generated data
+                        text = jsonResponse.tips,
                         modifier = Modifier.padding(8.dp),
                         style = MaterialTheme.typography.bodyLarge
                     )
@@ -198,7 +243,6 @@ fun TipsSkeletonComponent() {
 
 @Composable
 fun shimmerEffect(): Brush {
-    // 1. Setup the infinite transition for the animation
     val transition = rememberInfiniteTransition(label = "shimmer")
     val translateAnim by transition.animateFloat(
         initialValue = 0f,
@@ -210,7 +254,6 @@ fun shimmerEffect(): Brush {
         label = "shimmer_offset"
     )
 
-    // 2. Create the brush using your theme's colors
     val shimmerColors = listOf(
         MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.6f),
         MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.2f),
@@ -224,3 +267,20 @@ fun shimmerEffect(): Brush {
     )
     return brush
 }
+
+fun parseResponse(jsonString: String): LineupResponse {
+    val cleanedJson = jsonString.removeSurrounding("```json", "```").trim()
+    return Json.decodeFromString<LineupResponse>(cleanedJson)
+}
+
+@Serializable
+data class LineupResponse(
+    val lineups: List<GameAssignment>,
+    val tips: String
+)
+
+@Serializable
+data class GameAssignment(
+    val type: String,
+    val player: String
+)
