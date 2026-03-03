@@ -26,10 +26,14 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.lineupgenerator.data.TeamDetails
 
 
 @Composable
-fun ContextInputScreen(){
+fun ContextInputScreen(
+    teamDetails: TeamDetails,
+    onTeamDetailsChange: (TeamDetails) -> Unit
+){
     Column(modifier = Modifier.
         fillMaxSize().
         padding(all = 15.dp),
@@ -43,8 +47,10 @@ fun ContextInputScreen(){
 
         Text("Your team", style = MaterialTheme.typography.titleLarge)
         TextField(
-            value = "",
-            onValueChange = {},
+            value = teamDetails.ownTeamContext,
+            onValueChange = { newOwnTeamContext ->
+                onTeamDetailsChange(teamDetails.copy(ownTeamContext = newOwnTeamContext))
+            },
             placeholder = { Text("Max prefers to play mixed...")},
             shape = MaterialTheme.shapes.medium,
             modifier = Modifier.height(190.dp).fillMaxWidth(),
@@ -60,8 +66,10 @@ fun ContextInputScreen(){
 
         Text("Opponent's team", style = MaterialTheme.typography.titleLarge)
         TextField(
-            value = "",
-            onValueChange = {},
+            value = teamDetails.opponentsTeamContext,
+            onValueChange = { newOpponentsTeamContext ->
+                onTeamDetailsChange(teamDetails.copy(opponentsTeamContext = newOpponentsTeamContext))
+            },
             placeholder = { Text("Their men's doubles pair is very strong...")},
             shape = MaterialTheme.shapes.medium,
             modifier = Modifier.height(190.dp).fillMaxWidth(),
@@ -76,13 +84,13 @@ fun ContextInputScreen(){
         )
 
         Text("Game focus", style = MaterialTheme.typography.titleLarge)
-        DropdownSelection()
+        DropdownSelection(teamDetails, onTeamDetailsChange)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun DropdownSelection() {
+fun DropdownSelection(teamDetails: TeamDetails, onTeamDetailsChange: (TeamDetails) -> Unit) {
     val options = listOf("Men's Singles", "Men's Doubles", "Women's Singles", "Women's Doubles", "Mixed Doubles")
     var expanded by remember { mutableStateOf(false) }
 
@@ -94,7 +102,7 @@ fun DropdownSelection() {
         OutlinedTextField(
             modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable),
             readOnly = true,
-            value = "",
+            value = teamDetails.gameFocus,
             onValueChange = {},
             label = { Text("Focus") },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
@@ -109,6 +117,7 @@ fun DropdownSelection() {
                 DropdownMenuItem(
                     text = { Text(selectionOption) },
                     onClick = {
+                        onTeamDetailsChange(teamDetails.copy(gameFocus = selectionOption))
                         expanded = false
                     },
                     contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,

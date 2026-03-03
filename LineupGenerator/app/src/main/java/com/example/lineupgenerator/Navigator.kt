@@ -100,7 +100,12 @@ class Navigator : ComponentActivity() {
                             )
                         }
                         composable(route = "contextInput") {
-                            ContextInputScreen()
+                            ContextInputScreen(
+                                teamDetails = uiState.teamDetails,
+                                onTeamDetailsChange = { updatedTeamDetails ->
+                                    uiState = uiState.copy(teamDetails = updatedTeamDetails)
+                                }
+                            )
                         }
                     }
                 }
