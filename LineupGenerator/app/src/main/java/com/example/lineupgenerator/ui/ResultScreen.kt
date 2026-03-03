@@ -33,6 +33,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -75,7 +76,7 @@ fun ResultScreen(response: String) {
 
             }
             if (isLoading) {
-                SkeletonComponents()
+                PlayersSkeletonComponent()
             } else {
                 Column(
                     modifier = Modifier.padding(start = 70.dp),
@@ -103,23 +104,27 @@ fun ResultScreen(response: String) {
                     .padding(top = 5.dp)
             )
         }
-        Surface(
-            color = MaterialTheme.colorScheme.secondaryContainer,
-            shape = MaterialTheme.shapes.medium,
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(200.dp)
-        ) {
-            Column(
+        if (isLoading) {
+            TipsSkeletonComponent()
+        } else {
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = MaterialTheme.shapes.medium,
                 modifier = Modifier
-                    .padding(5.dp)
-                    .verticalScroll(rememberScrollState())
+                    .fillMaxWidth()
+                    .height(200.dp)
             ) {
-                Text(
-                    text = "", // replace with generated data
-                    modifier = Modifier.padding(8.dp),
-                    style = MaterialTheme.typography.bodyLarge
-                )
+                Column(
+                    modifier = Modifier
+                        .padding(5.dp)
+                        .verticalScroll(rememberScrollState())
+                ) {
+                    Text(
+                        text = "", // replace with generated data
+                        modifier = Modifier.padding(8.dp),
+                        style = MaterialTheme.typography.bodyLarge
+                    )
+                }
             }
         }
     }
@@ -134,7 +139,7 @@ fun ResultScreenPreview() {
 }
 
 @Composable
-fun SkeletonComponents() {
+fun PlayersSkeletonComponent() {
     val typography = MaterialTheme.typography.titleLarge
     val density = LocalDensity.current
 
@@ -152,10 +157,24 @@ fun SkeletonComponents() {
                     .fillMaxWidth()
                     .height(titleHeight)
             ) {
-                Box(modifier = Modifier.fillMaxSize().background(shimmerEffect()))
+                Box(modifier = Modifier
+                    .fillMaxSize()
+                    .background(shimmerEffect()))
             }
         }
     }
+}
+
+@Composable
+fun TipsSkeletonComponent() {
+    Surface(
+        color = Color.Transparent,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(200.dp)
+            .background(shimmerEffect())
+    ) {}
 }
 
 @Composable
