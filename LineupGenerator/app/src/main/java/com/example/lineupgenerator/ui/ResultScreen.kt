@@ -17,8 +17,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -27,9 +32,10 @@ import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 @Composable
 fun ResultScreen() {
-    Column(modifier = Modifier.
-    fillMaxSize().
-    padding(all = 15.dp),
+    var isLoading by remember { mutableStateOf(false) }
+    Column(modifier = Modifier
+        .fillMaxSize()
+        .padding(all = 15.dp),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         Text(
@@ -58,18 +64,22 @@ fun ResultScreen() {
                 Text("XD", style = MaterialTheme.typography.titleLarge)
 
             }
-            Column(
-                modifier = Modifier.padding(start = 70.dp),
-                verticalArrangement = Arrangement.spacedBy(15.dp)
-            ){
-                // replace with generated data
-                Text("", style = MaterialTheme.typography.titleLarge)
-                Text("", style = MaterialTheme.typography.titleLarge)
-                Text("", style = MaterialTheme.typography.titleLarge)
-                Text("", style = MaterialTheme.typography.titleLarge)
-                Text("", style = MaterialTheme.typography.titleLarge)
-                Text("", style = MaterialTheme.typography.titleLarge)
-                Text("", style = MaterialTheme.typography.titleLarge)
+            if (isLoading) {
+                SkeletonComponents()
+            } else {
+                Column(
+                    modifier = Modifier.padding(start = 70.dp),
+                    verticalArrangement = Arrangement.spacedBy(15.dp)
+                ){
+                    // replace with generated data
+                    Text("", style = MaterialTheme.typography.titleLarge)
+                    Text("", style = MaterialTheme.typography.titleLarge)
+                    Text("", style = MaterialTheme.typography.titleLarge)
+                    Text("", style = MaterialTheme.typography.titleLarge)
+                    Text("", style = MaterialTheme.typography.titleLarge)
+                    Text("", style = MaterialTheme.typography.titleLarge)
+                    Text("", style = MaterialTheme.typography.titleLarge)
+                }
             }
         }
         Row(modifier = Modifier.padding(top = 10.dp)) {
@@ -78,16 +88,22 @@ fun ResultScreen() {
             Image(
                 painter = painterResource(R.drawable.gemini_logo),
                 contentDescription = "Gemini logo",
-                modifier = Modifier.width(25.dp).padding(top = 5.dp)
+                modifier = Modifier
+                    .width(25.dp)
+                    .padding(top = 5.dp)
             )
         }
         Surface(
             color = MaterialTheme.colorScheme.secondaryContainer,
             shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.fillMaxWidth().height(200.dp)
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp)
         ) {
             Column(
-                modifier = Modifier.padding(5.dp).verticalScroll(rememberScrollState())
+                modifier = Modifier
+                    .padding(5.dp)
+                    .verticalScroll(rememberScrollState())
             ) {
                 Text(
                     text = "", // replace with generated data
@@ -104,5 +120,29 @@ fun ResultScreen() {
 fun ResultScreenPreview() {
     LineupGeneratorTheme {
         ResultScreen()
+    }
+}
+
+@Composable
+fun SkeletonComponents() {
+    val typography = MaterialTheme.typography.titleLarge
+    val density = LocalDensity.current
+
+    val titleHeight = with(density) {
+        typography.lineHeight.toDp()
+    }
+    Column(
+        modifier = Modifier.padding(start = 70.dp),
+        verticalArrangement = Arrangement.spacedBy(15.dp)
+    ){
+        (1..7).forEach {
+            Surface(
+                color = MaterialTheme.colorScheme.secondaryContainer,
+                shape = MaterialTheme.shapes.medium,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(titleHeight)
+            ) {}
+        }
     }
 }
