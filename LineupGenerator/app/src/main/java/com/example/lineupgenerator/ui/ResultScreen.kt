@@ -25,6 +25,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,10 +41,28 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.R
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
+import com.google.firebase.Firebase
+import com.google.firebase.ai.ai
+import com.google.firebase.ai.type.GenerativeBackend
 
 @Composable
 fun ResultScreen(response: String) {
     var isLoading by remember { mutableStateOf(true) }
+    var aiResponse by remember { mutableStateOf<String?>(null) }
+    val model = Firebase.ai(backend = GenerativeBackend.googleAI())
+        .generativeModel("gemini-2.5-flash-lite")
+    val prompt = "Hello how are you doing today?"
+    LaunchedEffect(Unit) {
+        try {
+            isLoading = true
+            aiResponse = model.generateContent(prompt).text
+        } catch (e: Exception) {
+            aiResponse = e.message
+        } finally {
+            isLoading = false
+        }
+    }
+
     Column(modifier = Modifier
         .fillMaxSize()
         .padding(all = 15.dp),
@@ -120,7 +139,7 @@ fun ResultScreen(response: String) {
                         .verticalScroll(rememberScrollState())
                 ) {
                     Text(
-                        text = "", // replace with generated data
+                        text = aiResponse ?: "No tips", // replace with generated data
                         modifier = Modifier.padding(8.dp),
                         style = MaterialTheme.typography.bodyLarge
                     )
@@ -185,7 +204,7 @@ fun shimmerEffect(): Brush {
         initialValue = 0f,
         targetValue = 1000f,
         animationSpec = infiniteRepeatable(
-            animation = tween(durationMillis = 1200, easing = LinearEasing),
+            animation = tween(durationMillis = 500, easing = LinearEasing),
             repeatMode = RepeatMode.Restart
         ),
         label = "shimmer_offset"
