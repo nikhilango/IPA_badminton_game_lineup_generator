@@ -35,7 +35,7 @@ import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 
 @Composable
-fun ContextInputScreen(){
+fun ContextInputScreen(onBack: () -> Unit){
     Column(modifier = Modifier.
         fillMaxSize().
         padding(all = 15.dp),
@@ -85,7 +85,9 @@ fun ContextInputScreen(){
         DropdownSelection()
 
         Row(modifier = Modifier.padding(horizontal = 15.dp)) {
-            Button(onClick = {},
+            Button(onClick = {
+                onBack()
+            },
                 modifier = Modifier.
                 padding(vertical = 30.dp)
             ) {
@@ -99,14 +101,6 @@ fun ContextInputScreen(){
                 Text("Next")
             }
         }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun ContextInputScreenPreview(){
-    LineupGeneratorTheme {
-        ContextInputScreen()
     }
 }
 

@@ -39,7 +39,7 @@ import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.Player
 
 @Composable
-fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit,) {
+fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit, onNavigateToContextInput: () -> Unit) {
     val scrollState = rememberScrollState()
 
     Column(modifier = Modifier.
@@ -92,7 +92,9 @@ fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit,) 
         HorizontalDivider(modifier = Modifier.height(1.dp))
         NameLevelPair(10, "f", players, onPlayerChange)
 
-        Button(onClick = {},
+        Button(onClick = {
+            onNavigateToContextInput()
+        },
             modifier = Modifier.align(Alignment.End).
             padding(horizontal = 15.dp, vertical = 15.dp)
         ) {

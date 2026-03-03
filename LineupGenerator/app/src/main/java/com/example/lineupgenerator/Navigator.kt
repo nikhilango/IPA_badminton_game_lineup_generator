@@ -10,15 +10,18 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.example.lineupgenerator.ui.PlayerInputScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import com.example.lineupgenerator.data.AppUiState
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.TeamDetails
+import com.example.lineupgenerator.ui.ContextInputScreen
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 
 class Navigator : ComponentActivity() {
@@ -49,6 +52,16 @@ class Navigator : ComponentActivity() {
                                     }
                                     uiState = uiState.copy(players = newPlayerList)
                                 },
+                                onNavigateToContextInput = {
+                                    navController.navigate("contextInput")
+                                }
+                            )
+                        }
+                        composable(route = "contextInput") {
+                            ContextInputScreen(
+                                onBack = {
+                                    navController.navigate("playerInput")
+                                }
                             )
                         }
                     }
