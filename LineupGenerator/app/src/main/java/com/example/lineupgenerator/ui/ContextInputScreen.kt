@@ -97,7 +97,7 @@ fun DropdownSelection(teamDetails: TeamDetails, onTeamDetailsChange: (TeamDetail
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
-        modifier = Modifier.width(190.dp)
+        modifier = Modifier.width(210.dp)
     ) {
         OutlinedTextField(
             modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable),
