@@ -27,6 +27,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.TeamDetails
+import com.example.lineupgenerator.data.isOpponentsContextTooLong
+import com.example.lineupgenerator.data.isOpponentsContextTooShort
+import com.example.lineupgenerator.data.isOwnContextTooLong
+import com.example.lineupgenerator.data.isOwnContextTooShort
 
 
 @Composable
@@ -34,17 +38,6 @@ fun ContextInputScreen(
     teamDetails: TeamDetails,
     onTeamDetailsChange: (TeamDetails) -> Unit
 ){
-    val maxContextLength = 550
-    val minContextLength = 15
-    val isOwnTeamContextNotBlank = teamDetails.ownTeamContext.isNotBlank()
-    val isOpponentsTeamContextNotBlank = teamDetails.opponentsTeamContext.isNotBlank()
-
-
-    val isOwnContextTooLong = isOwnTeamContextNotBlank && teamDetails.ownTeamContext.length > maxContextLength
-    val isOpponentsContextTooLong = isOpponentsTeamContextNotBlank && teamDetails.opponentsTeamContext.length > maxContextLength
-    val isOwnContextTooShort = isOwnTeamContextNotBlank && teamDetails.ownTeamContext.length < minContextLength
-    val isOpponentsContextTooShort = isOpponentsTeamContextNotBlank && teamDetails.opponentsTeamContext.length < minContextLength
-
     Column(modifier = Modifier.
         fillMaxSize().
         padding(all = 15.dp),
@@ -62,15 +55,15 @@ fun ContextInputScreen(
             onValueChange = { newOwnTeamContext ->
                 onTeamDetailsChange(teamDetails.copy(ownTeamContext = newOwnTeamContext))
             },
-            isError = isOwnContextTooLong || isOwnContextTooShort,
+            isError = isOwnContextTooLong(teamDetails) || isOwnContextTooShort(teamDetails),
             supportingText = {
-                if (isOwnContextTooLong) {
+                if (isOwnContextTooLong(teamDetails)) {
                     Text(
                         text = "Write a shorter context",
                         color = MaterialTheme.colorScheme.error
                     )
                 }
-                if (isOwnContextTooShort) {
+                if (isOwnContextTooShort(teamDetails)) {
                     Text(
                         text = "Add a bit more context",
                         color = MaterialTheme.colorScheme.error
@@ -96,15 +89,15 @@ fun ContextInputScreen(
             onValueChange = { newOpponentsTeamContext ->
                 onTeamDetailsChange(teamDetails.copy(opponentsTeamContext = newOpponentsTeamContext))
             },
-            isError = isOpponentsContextTooLong || isOpponentsContextTooShort,
+            isError = isOpponentsContextTooLong(teamDetails) || isOpponentsContextTooShort(teamDetails),
             supportingText = {
-                if (isOpponentsContextTooLong) {
+                if (isOpponentsContextTooLong(teamDetails)) {
                     Text(
                         text = "Write a shorter context",
                         color = MaterialTheme.colorScheme.error
                     )
                 }
-                if (isOpponentsContextTooShort) {
+                if (isOpponentsContextTooShort(teamDetails)) {
                     Text(
                         text = "Add a bit more context",
                         color = MaterialTheme.colorScheme.error

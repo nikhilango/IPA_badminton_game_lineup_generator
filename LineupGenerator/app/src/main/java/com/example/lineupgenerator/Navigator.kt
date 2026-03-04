@@ -51,6 +51,7 @@ import com.example.lineupgenerator.data.AppData
 import com.example.lineupgenerator.data.AppUiState
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.TeamDetails
+import com.example.lineupgenerator.data.isContextValid
 import com.example.lineupgenerator.ui.ContextInputScreen
 import com.example.lineupgenerator.ui.ResultScreen
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
@@ -118,10 +119,12 @@ class Navigator : ComponentActivity() {
                                 }
                             } else if (currentRoute == "contextInput") {
                                 Button(onClick = {
-                                    if (isNetworkAvailable(context)) {
-                                        navController.navigate("result")
-                                    } else {
-                                        showNoNetworkDialog = true
+                                    if (isContextValid(uiState.teamDetails)) {
+                                        if (isNetworkAvailable(context)) {
+                                            navController.navigate("result")
+                                        } else {
+                                            showNoNetworkDialog = true
+                                        }
                                     }
                                     Log.i("BUTTONS", "Generate button pressed")
                                 }) {
