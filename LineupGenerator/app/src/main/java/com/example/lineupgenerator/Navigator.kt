@@ -89,7 +89,9 @@ class Navigator : ComponentActivity() {
                             // right buttons
                             if (currentRoute == "playerInput") {
                                 Button(onClick = {
-                                    navController.navigate("contextInput")
+                                    if (firstScreenDetailsCorrect(uiState.players)) {
+                                        navController.navigate("contextInput")
+                                    }
                                     Log.i("BUTTONS", "Next button pressed")
                                 }) {
                                     Text("Next")
@@ -160,13 +162,6 @@ class Navigator : ComponentActivity() {
     }
 }
 
-fun isNetworkAvailable(context: Context): Boolean {
-    val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
-    val network = connectivityManager.activeNetwork ?: return false
-    val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
-    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
-}
-
 @Composable
 fun NoInternetDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
@@ -179,4 +174,19 @@ fun NoInternetDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
             }
         }
     )
+}
+
+fun isNetworkAvailable(context: Context): Boolean {
+    val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    val network = connectivityManager.activeNetwork ?: return false
+    val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+}
+
+fun firstScreenDetailsCorrect(players: List<Player>): Boolean {
+    Log.i("INFO", players.toString())
+    val maleCount = players.count { it.gender == "m" && it.name.isNotBlank() }
+    val femaleCount = players.count { it.gender == "f" && it.name.isNotBlank() }
+
+    return maleCount >= 3 && femaleCount >= 2
 }
