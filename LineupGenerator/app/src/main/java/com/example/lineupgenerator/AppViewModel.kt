@@ -9,6 +9,7 @@ import com.example.lineupgenerator.data.AppData
 import com.example.lineupgenerator.data.AppUiState
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.TeamDetails
+import com.example.lineupgenerator.ui.LineupResponse
 
 class AppViewModel : ViewModel() {
     var uiState by mutableStateOf(
@@ -20,7 +21,9 @@ class AppViewModel : ViewModel() {
                 "",
                 "Men's Singles"
             ),
-            appData = AppData("")
+            appData = AppData(
+                LineupResponse(emptyList(), ""),
+                inputsChanged = false),
         )
     )
 

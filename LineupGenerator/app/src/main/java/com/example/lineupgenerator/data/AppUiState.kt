@@ -1,5 +1,7 @@
 package com.example.lineupgenerator.data
 
+import com.example.lineupgenerator.ui.LineupResponse
+
 data class AppUiState (
     val players: List<Player> = emptyList(),
     val teamDetails: TeamDetails,
@@ -20,5 +22,6 @@ data class TeamDetails(
 )
 
 data class AppData(
-    val response: String
+    val response: LineupResponse,
+    val inputsChanged: Boolean
 )
