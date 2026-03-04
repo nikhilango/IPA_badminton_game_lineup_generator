@@ -54,6 +54,7 @@ import com.example.lineupgenerator.data.TeamDetails
 import com.example.lineupgenerator.ui.ContextInputScreen
 import com.example.lineupgenerator.ui.ResultScreen
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
+import kotlin.compareTo
 
 class Navigator : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -101,10 +102,12 @@ class Navigator : ComponentActivity() {
                             if (currentRoute == "playerInput") {
                                 Button(
                                     onClick = {
-                                        if (firstScreenDetailsCorrect(uiState.players)) {
-                                            navController.navigate("contextInput")
-                                        } else {
-                                            showIncorrectLineupDialog = true
+                                        if (firstScreenNamesCorrect(uiState.players)){
+                                            if (firstScreenDetailsCorrect(uiState.players)) {
+                                                navController.navigate("contextInput")
+                                            } else {
+                                                showIncorrectLineupDialog = true
+                                            }
                                         }
                                         Log.i("BUTTONS", "Next button pressed")
                                     }
@@ -225,4 +228,9 @@ fun firstScreenDetailsCorrect(players: List<Player>): Boolean {
     val femaleCount = players.count { it.gender == "f" && it.name.isNotBlank() }
 
     return maleCount >= 3 && femaleCount >= 2
+}
+
+fun firstScreenNamesCorrect(players: List<Player>): Boolean {
+    val invalidNames = players.count { it.name.isNotBlank() && (it.name.length !in 2..10) }
+    return invalidNames == 0
 }

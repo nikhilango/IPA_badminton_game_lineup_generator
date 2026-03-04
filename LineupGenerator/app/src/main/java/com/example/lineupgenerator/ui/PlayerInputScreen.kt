@@ -96,12 +96,30 @@ fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit) {
 @Composable
 fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange: (Player) -> Unit){
     val currentPlayer = players.find { it.id == id } ?: Player(id, "", 1, gender)
+    val isNameTooShort = currentPlayer.name.isNotBlank() && currentPlayer.name.length < 2
+    val isNameTooLong = currentPlayer.name.isNotBlank() && currentPlayer.name.length > 10
+
 
     Row(modifier = Modifier.padding(horizontal = 30.dp)) {
         TextField(
             value = currentPlayer.name,
             onValueChange = { newName ->
                 onPlayerChange(currentPlayer.copy(name = newName))
+            },
+            isError = isNameTooShort || isNameTooLong,
+            supportingText = {
+                if (isNameTooShort) {
+                    Text(
+                        text = "Name must be at least 2 characters",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                if (isNameTooLong) {
+                    Text(
+                        text = "Name must shorter than 10 characters",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
             },
             placeholder = { Text("Enter Name")},
             shape = MaterialTheme.shapes.medium,
