@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExposedDropdownMenuBox
@@ -38,9 +40,12 @@ fun ContextInputScreen(
     teamDetails: TeamDetails,
     onTeamDetailsChange: (TeamDetails) -> Unit
 ){
+    val scrollState = rememberScrollState()
+
     Column(modifier = Modifier.
         fillMaxSize().
-        padding(all = 15.dp),
+        padding(all = 15.dp).
+        verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         Text("Lineup Generator",

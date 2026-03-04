@@ -39,11 +39,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.R
 import com.example.lineupgenerator.data.AppUiState
-import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
@@ -52,6 +50,7 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.Serializable
 @Composable
 fun ResultScreen(uiState: AppUiState) {
+    val scrollState = rememberScrollState()
     var isLoading by remember { mutableStateOf(true) }
     var jsonResponse by remember {
         mutableStateOf(
@@ -146,7 +145,8 @@ fun ResultScreen(uiState: AppUiState) {
 
     Column(modifier = Modifier
         .fillMaxSize()
-        .padding(all = 15.dp),
+        .padding(all = 15.dp).
+        verticalScroll(scrollState),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         Text(
