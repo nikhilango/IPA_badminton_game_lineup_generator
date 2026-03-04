@@ -34,6 +34,17 @@ fun ContextInputScreen(
     teamDetails: TeamDetails,
     onTeamDetailsChange: (TeamDetails) -> Unit
 ){
+    val maxContextLength = 550
+    val minContextLength = 15
+    val isOwnTeamContextNotBlank = teamDetails.ownTeamContext.isNotBlank()
+    val isOpponentsTeamContextNotBlank = teamDetails.opponentsTeamContext.isNotBlank()
+
+
+    val isOwnContextTooLong = isOwnTeamContextNotBlank && teamDetails.ownTeamContext.length > maxContextLength
+    val isOpponentsContextTooLong = isOpponentsTeamContextNotBlank && teamDetails.opponentsTeamContext.length > maxContextLength
+    val isOwnContextTooShort = isOwnTeamContextNotBlank && teamDetails.ownTeamContext.length < minContextLength
+    val isOpponentsContextTooShort = isOpponentsTeamContextNotBlank && teamDetails.opponentsTeamContext.length < minContextLength
+
     Column(modifier = Modifier.
         fillMaxSize().
         padding(all = 15.dp),
@@ -50,6 +61,21 @@ fun ContextInputScreen(
             value = teamDetails.ownTeamContext,
             onValueChange = { newOwnTeamContext ->
                 onTeamDetailsChange(teamDetails.copy(ownTeamContext = newOwnTeamContext))
+            },
+            isError = isOwnContextTooLong || isOwnContextTooShort,
+            supportingText = {
+                if (isOwnContextTooLong) {
+                    Text(
+                        text = "Write a shorter context",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                if (isOwnContextTooShort) {
+                    Text(
+                        text = "Add a bit more context",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
             },
             placeholder = { Text("Max prefers to play mixed...")},
             shape = MaterialTheme.shapes.medium,
@@ -69,6 +95,21 @@ fun ContextInputScreen(
             value = teamDetails.opponentsTeamContext,
             onValueChange = { newOpponentsTeamContext ->
                 onTeamDetailsChange(teamDetails.copy(opponentsTeamContext = newOpponentsTeamContext))
+            },
+            isError = isOpponentsContextTooLong || isOpponentsContextTooShort,
+            supportingText = {
+                if (isOpponentsContextTooLong) {
+                    Text(
+                        text = "Write a shorter context",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                if (isOpponentsContextTooShort) {
+                    Text(
+                        text = "Add a bit more context",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
             },
             placeholder = { Text("Their men's doubles pair is very strong...")},
             shape = MaterialTheme.shapes.medium,

@@ -66,7 +66,9 @@ class Navigator : ComponentActivity() {
                 var uiState by remember { mutableStateOf(AppUiState(
                     players = (1..6).map { Player(it, "", 1, "m") } +
                             (7..10).map { Player(it, "", 1, "f") },
-                    teamDetails = TeamDetails("", "", ""),
+                    teamDetails = TeamDetails("",
+                        "",
+                        "Men's Singles"),
                     appData = AppData("")
                 )) }
                 var showNoNetworkDialog by remember { mutableStateOf(false) }
