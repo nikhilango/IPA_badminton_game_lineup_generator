@@ -1,6 +1,7 @@
 package com.example.lineupgenerator
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -66,7 +67,10 @@ class Navigator : ComponentActivity() {
                         ) {
                             // left buttons
                             if (currentRoute == "contextInput" || currentRoute == "result") {
-                                Button(onClick = { navController.popBackStack() }) {
+                                Button(onClick = {
+                                        navController.popBackStack()
+                                        Log.i("BUTTONS", "Back button pressed")
+                                    }) {
                                     Text("Back")
                                 }
                             } else {
@@ -75,11 +79,17 @@ class Navigator : ComponentActivity() {
 
                             // right buttons
                             if (currentRoute == "playerInput") {
-                                Button(onClick = { navController.navigate("contextInput") }) {
+                                Button(onClick = {
+                                    navController.navigate("contextInput")
+                                    Log.i("BUTTONS", "Next button pressed")
+                                }) {
                                     Text("Next")
                                 }
                             } else if (currentRoute == "contextInput") {
-                                Button(onClick = { navController.navigate("result") }) {
+                                Button(onClick = {
+                                    navController.navigate("result")
+                                    Log.i("BUTTONS", "Generate button pressed")
+                                }) {
                                     Text("Generate")
                                 }
                             }
@@ -99,6 +109,7 @@ class Navigator : ComponentActivity() {
                                         if (it.id == updatedPlayer.id) updatedPlayer else it
                                     }
                                     uiState = uiState.copy(players = newPlayerList)
+                                    Log.i("INPUTS", "Player changed")
                                 }
                             )
                         }
@@ -107,6 +118,7 @@ class Navigator : ComponentActivity() {
                                 teamDetails = uiState.teamDetails,
                                 onTeamDetailsChange = { updatedTeamDetails ->
                                     uiState = uiState.copy(teamDetails = updatedTeamDetails)
+                                    Log.i("INPUTS", "Team details changed")
                                 }
                             )
                         }

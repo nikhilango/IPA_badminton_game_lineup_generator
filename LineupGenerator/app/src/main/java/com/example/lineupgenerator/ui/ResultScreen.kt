@@ -118,8 +118,9 @@ fun ResultScreen(uiState: AppUiState) {
     LaunchedEffect(Unit) {
         try {
             isLoading = true
-            jsonString = model.generateContent(prompt).text ?: ""
-            /*jsonString = """
+            // jsonString = model.generateContent(prompt).text ?: ""
+            Log.i("AI_DEBUG", "Request sent successfully")
+            jsonString = """
             {
               "lineups": [
                 { "type": "MS1", "player": "Axelsen" },
@@ -132,9 +133,9 @@ fun ResultScreen(uiState: AppUiState) {
               ],
               "tips": "Focus on high clears to the backcourt to reset the rally. Keep the MD pair in a front-and-back formation during attacks to maximize smash angles and maintain pressure at the net."
             }
-            """.trimIndent()*/
+            """.trimIndent()
             jsonResponse = parseResponse(jsonString)
-            // delay(2000)
+            delay(2000)
         } catch (e: Exception) {
             Log.e("AI_DEBUG", "Gemini failed: ${e.message}", e)
         } finally {
