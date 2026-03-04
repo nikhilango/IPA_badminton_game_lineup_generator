@@ -9,18 +9,25 @@ import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -29,7 +36,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.ui.PlayerInputScreen
@@ -58,7 +68,8 @@ class Navigator : ComponentActivity() {
                     teamDetails = TeamDetails("", "", ""),
                     appData = AppData("")
                 )) }
-                var showDialog by remember { mutableStateOf(false) }
+                var showNoNetworkDialog by remember { mutableStateOf(false) }
+                var showIncorrectLineupDialog by remember { mutableStateOf(false) }
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
                 val context = LocalContext.current
@@ -88,22 +99,26 @@ class Navigator : ComponentActivity() {
 
                             // right buttons
                             if (currentRoute == "playerInput") {
-                                Button(onClick = {
-                                    if (firstScreenDetailsCorrect(uiState.players)) {
-                                        navController.navigate("contextInput")
+                                Button(
+                                    onClick = {
+                                        if (firstScreenDetailsCorrect(uiState.players)) {
+                                            navController.navigate("contextInput")
+                                        } else {
+                                            showIncorrectLineupDialog = true
+                                        }
+                                        Log.i("BUTTONS", "Next button pressed")
                                     }
-                                    Log.i("BUTTONS", "Next button pressed")
-                                }) {
+                                ) {
                                     Text("Next")
                                 }
                             } else if (currentRoute == "contextInput") {
                                 Button(onClick = {
                                     if (isNetworkAvailable(context)) {
                                         navController.navigate("result")
-                                        Log.i("BUTTONS", "Generate button pressed")
                                     } else {
-                                        showDialog = true
+                                        showNoNetworkDialog = true
                                     }
+                                    Log.i("BUTTONS", "Generate button pressed")
                                 }) {
                                     Text("Generate")
                                 }
@@ -143,16 +158,23 @@ class Navigator : ComponentActivity() {
                             )
                         }
                     }
-                    if(showDialog) {
+                    if(showNoNetworkDialog) {
                         NoInternetDialog(
                             onRetry = {
                                 if (isNetworkAvailable(context)) {
-                                    showDialog = false
+                                    showNoNetworkDialog = false
                                     navController.navigate("result")
                                 }
                             },
                             onDismiss = {
-                                showDialog = false
+                                showNoNetworkDialog = false
+                            }
+                        )
+                    }
+                    if(showIncorrectLineupDialog) {
+                        IncorrectLineupDialog(
+                            onDismiss = {
+                                showIncorrectLineupDialog = false
                             }
                         )
                     }
@@ -171,6 +193,20 @@ fun NoInternetDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
         confirmButton = {
             Button(onClick = onRetry) {
                 Text("Retry")
+            }
+        }
+    )
+}
+
+@Composable
+fun IncorrectLineupDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onDismiss() },
+        title = { Text("Not enough players") },
+        text = { Text("Enter at least 3 men and 2 women players to continue") },
+        confirmButton = {
+            Button(onClick = onDismiss) {
+                Text("Got it")
             }
         }
     )
