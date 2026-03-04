@@ -1,7 +1,39 @@
 package com.example.lineupgenerator.data
 
-val maxContextLength = 550
-val minContextLength = 15
+import android.util.Log
+
+// first screen
+const val minNameLength = 2
+const val maxNameLength = 10
+
+
+fun isNameTooShort(currentPlayer: Player): Boolean {
+    return currentPlayer.name.isNotBlank() && currentPlayer.name.length < minNameLength
+}
+
+fun isNameTooLong(currentPlayer: Player): Boolean {
+    return currentPlayer.name.isNotBlank() && currentPlayer.name.length > maxNameLength
+}
+
+fun lineupDetailsCorrect(players: List<Player>): Boolean {
+    Log.i("INFO", players.toString())
+    val maleCount = players.count { it.gender == "m" && it.name.isNotBlank() }
+    val femaleCount = players.count { it.gender == "f" && it.name.isNotBlank() }
+
+    return maleCount >= 3 && femaleCount >= 2
+}
+
+fun playerNamesCorrect(players: List<Player>): Boolean {
+    val invalidNames = players.count {
+        isNameTooShort(it) || isNameTooLong(it)
+    }
+    return invalidNames == 0
+}
+
+
+// second screen
+const val minContextLength = 15
+const val maxContextLength = 550
 
 fun isOwnContextTooLong(teamDetails: TeamDetails): Boolean {
     val isOwnTeamContextNotBlank = teamDetails.ownTeamContext.isNotBlank()

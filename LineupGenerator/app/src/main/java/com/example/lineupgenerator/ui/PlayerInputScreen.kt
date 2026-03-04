@@ -36,6 +36,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.Player
+import com.example.lineupgenerator.data.isNameTooLong
+import com.example.lineupgenerator.data.isNameTooShort
 
 @Composable
 fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit) {
@@ -96,9 +98,6 @@ fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit) {
 @Composable
 fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange: (Player) -> Unit){
     val currentPlayer = players.find { it.id == id } ?: Player(id, "", 1, gender)
-    val isNameTooShort = currentPlayer.name.isNotBlank() && currentPlayer.name.length < 2
-    val isNameTooLong = currentPlayer.name.isNotBlank() && currentPlayer.name.length > 10
-
 
     Row(modifier = Modifier.padding(horizontal = 30.dp)) {
         TextField(
@@ -106,15 +105,15 @@ fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange
             onValueChange = { newName ->
                 onPlayerChange(currentPlayer.copy(name = newName))
             },
-            isError = isNameTooShort || isNameTooLong,
+            isError = isNameTooShort(currentPlayer) || isNameTooLong(currentPlayer),
             supportingText = {
-                if (isNameTooShort) {
+                if (isNameTooShort(currentPlayer)) {
                     Text(
                         text = "Name must be at least 2 characters",
                         color = MaterialTheme.colorScheme.error
                     )
                 }
-                if (isNameTooLong) {
+                if (isNameTooLong(currentPlayer)) {
                     Text(
                         text = "Name must shorter than 10 characters",
                         color = MaterialTheme.colorScheme.error
