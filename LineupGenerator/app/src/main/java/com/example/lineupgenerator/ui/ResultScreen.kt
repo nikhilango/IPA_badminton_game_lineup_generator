@@ -40,16 +40,16 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.lineupgenerator.AppViewModel
 import com.example.lineupgenerator.R
 import com.example.lineupgenerator.data.AppUiState
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
-import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.Serializable
 @Composable
-fun ResultScreen(uiState: AppUiState) {
+fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
     val scrollState = rememberScrollState()
     var isLoading by remember { mutableStateOf(true) }
     var jsonResponse by remember {
@@ -60,8 +60,6 @@ fun ResultScreen(uiState: AppUiState) {
             )
         )
     }
-    val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-        .generativeModel("gemini-3-flash-preview")
     val prompt = """
     You are a badminton coach, who has the function to generate the best lineup.
     Two teams will be playing against each other and the player names and their names from the own team will be provided.
@@ -114,33 +112,8 @@ fun ResultScreen(uiState: AppUiState) {
       "tips": "Add some tips for the games based on the given data"
     }
     """.trimIndent()
-    var jsonString = ""
     LaunchedEffect(Unit) {
-        try {
-            isLoading = true
-            // jsonString = model.generateContent(prompt).text ?: ""
-            Log.i("AI_DEBUG", "Request sent successfully")
-            jsonString = """
-            {
-              "lineups": [
-                { "type": "MS1", "player": "Axelsen" },
-                { "type": "MS2", "player": "Antonsen" },
-                { "type": "MS3", "player": "Vitidsarn" },
-                { "type": "WS",  "player": "Marin" },
-                { "type": "MD",  "player": "Liang, Wang" },
-                { "type": "WD",  "player": "Chen, Jia" },
-                { "type": "XD",  "player": "Zheng, Huang" }
-              ],
-              "tips": "Focus on high clears to the backcourt to reset the rally. Keep the MD pair in a front-and-back formation during attacks to maximize smash angles and maintain pressure at the net."
-            }
-            """.trimIndent()
-            jsonResponse = parseResponse(jsonString)
-            delay(2000)
-        } catch (e: Exception) {
-            Log.e("AI_DEBUG", "Gemini failed: ${e.message}", e)
-        } finally {
-            isLoading = false
-        }
+        appViewModel.generateLineup(prompt)
     }
 
     Column(modifier = Modifier
@@ -182,7 +155,7 @@ fun ResultScreen(uiState: AppUiState) {
                     modifier = Modifier.padding(start = 70.dp),
                     verticalArrangement = Arrangement.spacedBy(15.dp)
                 ){
-                    for(assignment in jsonResponse.lineups) {
+                    for(assignment in uiState.appData.response.lineups) {
                         Text(assignment.player, style = MaterialTheme.typography.titleLarge)
                     }
                 }
@@ -215,7 +188,7 @@ fun ResultScreen(uiState: AppUiState) {
                         .verticalScroll(rememberScrollState())
                 ) {
                     Text(
-                        text = jsonResponse.tips,
+                        text = uiState.appData.response.tips,
                         modifier = Modifier.padding(8.dp),
                         style = MaterialTheme.typography.bodyLarge
                     )
@@ -295,6 +268,10 @@ fun shimmerEffect(): Brush {
 fun parseResponse(jsonString: String): LineupResponse {
     val cleanedJson = jsonString.removeSurrounding("```json", "```").trim()
     return Json.decodeFromString<LineupResponse>(cleanedJson)
+}
+
+fun generateLineup(prompt: String) {
+
 }
 
 @Serializable

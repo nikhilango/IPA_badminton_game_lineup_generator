@@ -22,6 +22,5 @@ data class TeamDetails(
 )
 
 data class AppData(
-    val response: LineupResponse,
-    val inputsChanged: Boolean
+    val response: LineupResponse
 )

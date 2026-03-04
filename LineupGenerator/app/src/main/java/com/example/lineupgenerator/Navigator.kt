@@ -137,7 +137,8 @@ class Navigator : ComponentActivity() {
                         }
                         composable(route = "result") {
                             ResultScreen(
-                                uiState = viewModel.uiState
+                                uiState = viewModel.uiState,
+                                appViewModel = viewModel
                             )
                         }
                     }
