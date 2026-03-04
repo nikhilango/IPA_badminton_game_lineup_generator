@@ -30,18 +30,16 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lineupgenerator.ui.PlayerInputScreen
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import com.example.lineupgenerator.data.AppData
-import com.example.lineupgenerator.data.AppUiState
-import com.example.lineupgenerator.data.Player
-import com.example.lineupgenerator.data.TeamDetails
 import com.example.lineupgenerator.data.lineupDetailsCorrect
 import com.example.lineupgenerator.data.playerNamesCorrect
 import com.example.lineupgenerator.data.isContextValid
+import com.example.lineupgenerator.AppViewModel
 import com.example.lineupgenerator.ui.ContextInputScreen
 import com.example.lineupgenerator.ui.ResultScreen
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
@@ -53,14 +51,7 @@ class Navigator : ComponentActivity() {
         setContent {
             LineupGeneratorTheme {
                 val navController = rememberNavController()
-                var uiState by remember { mutableStateOf(AppUiState(
-                    players = (1..6).map { Player(it, "", 1, "m") } +
-                            (7..10).map { Player(it, "", 1, "f") },
-                    teamDetails = TeamDetails("",
-                        "",
-                        "Men's Singles"),
-                    appData = AppData("")
-                )) }
+                val viewModel: AppViewModel = viewModel()
                 var showNoNetworkDialog by remember { mutableStateOf(false) }
                 var showIncorrectLineupDialog by remember { mutableStateOf(false) }
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
@@ -94,8 +85,8 @@ class Navigator : ComponentActivity() {
                             if (currentRoute == "playerInput") {
                                 Button(
                                     onClick = {
-                                        if (playerNamesCorrect(uiState.players)){
-                                            if (lineupDetailsCorrect(uiState.players)) {
+                                        if (playerNamesCorrect(viewModel.uiState.players)){
+                                            if (lineupDetailsCorrect(viewModel.uiState.players)) {
                                                 navController.navigate("contextInput")
                                             } else {
                                                 showIncorrectLineupDialog = true
@@ -108,7 +99,7 @@ class Navigator : ComponentActivity() {
                                 }
                             } else if (currentRoute == "contextInput") {
                                 Button(onClick = {
-                                    if (isContextValid(uiState.teamDetails)) {
+                                    if (isContextValid(viewModel.uiState.teamDetails)) {
                                         if (isNetworkAvailable(context)) {
                                             navController.navigate("result")
                                         } else {
@@ -130,28 +121,23 @@ class Navigator : ComponentActivity() {
                     ){
                         composable(route = "playerInput") {
                             PlayerInputScreen(
-                                players = uiState.players,
+                                players = viewModel.uiState.players,
                                 onPlayerChange = { updatedPlayer ->
-                                    val newPlayerList = uiState.players.map {
-                                        if (it.id == updatedPlayer.id) updatedPlayer else it
-                                    }
-                                    uiState = uiState.copy(players = newPlayerList)
-                                    Log.i("INPUTS", "Player changed")
+                                    viewModel.updatePlayer(updatedPlayer)
                                 }
                             )
                         }
                         composable(route = "contextInput") {
                             ContextInputScreen(
-                                teamDetails = uiState.teamDetails,
+                                teamDetails = viewModel.uiState.teamDetails,
                                 onTeamDetailsChange = { updatedTeamDetails ->
-                                    uiState = uiState.copy(teamDetails = updatedTeamDetails)
-                                    Log.i("INPUTS", "Team details changed")
+                                    viewModel.updateTeamDetails(updatedTeamDetails)
                                 }
                             )
                         }
                         composable(route = "result") {
                             ResultScreen(
-                                uiState = uiState
+                                uiState = viewModel.uiState
                             )
                         }
                     }
