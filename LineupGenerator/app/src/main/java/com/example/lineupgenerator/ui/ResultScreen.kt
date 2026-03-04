@@ -78,6 +78,7 @@ fun ResultScreen(uiState: AppUiState) {
     MS1-3 is mens singles (1 strongest, 3 least strong)
     WS is women's singles
     MD is men's doubles
+    WD is women's doubles
     XD is mixed doubles
     for doubles obviously insert two names and not one
     
