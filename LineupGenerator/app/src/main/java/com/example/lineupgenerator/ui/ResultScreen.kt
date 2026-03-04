@@ -109,7 +109,7 @@ fun ResultScreen(uiState: AppUiState) {
         { "type": "WD",  "player": "Insert player names here" },
         { "type": "XD",  "player": "Insert player names here" }
       ],
-      "tips": "Add any random badminton tip"
+      "tips": "Add some tips for the games based on the given data"
     }
     """.trimIndent()
     var jsonString = ""
