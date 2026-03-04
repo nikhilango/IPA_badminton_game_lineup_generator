@@ -1,5 +1,9 @@
 package com.example.lineupgenerator
 
+import android.app.AlertDialog
+import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Bundle
 import android.util.Log
 import androidx.activity.ComponentActivity
@@ -15,15 +19,18 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.ui.PlayerInputScreen
 import androidx.navigation.compose.NavHost
@@ -51,8 +58,10 @@ class Navigator : ComponentActivity() {
                     teamDetails = TeamDetails("", "", ""),
                     appData = AppData("")
                 )) }
+                var showDialog by remember { mutableStateOf(false) }
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
+                val context = LocalContext.current
 
                 Scaffold(
                     modifier = Modifier.fillMaxSize(),
@@ -87,8 +96,12 @@ class Navigator : ComponentActivity() {
                                 }
                             } else if (currentRoute == "contextInput") {
                                 Button(onClick = {
-                                    navController.navigate("result")
-                                    Log.i("BUTTONS", "Generate button pressed")
+                                    if (isNetworkAvailable(context)) {
+                                        navController.navigate("result")
+                                        Log.i("BUTTONS", "Generate button pressed")
+                                    } else {
+                                        showDialog = true
+                                    }
                                 }) {
                                     Text("Generate")
                                 }
@@ -128,8 +141,42 @@ class Navigator : ComponentActivity() {
                             )
                         }
                     }
+                    if(showDialog) {
+                        NoInternetDialog(
+                            onRetry = {
+                                if (isNetworkAvailable(context)) {
+                                    showDialog = false
+                                    navController.navigate("result")
+                                }
+                            },
+                            onDismiss = {
+                                showDialog = false
+                            }
+                        )
+                    }
                 }
             }
         }
     }
+}
+
+fun isNetworkAvailable(context: Context): Boolean {
+    val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+    val network = connectivityManager.activeNetwork ?: return false
+    val capabilities = connectivityManager.getNetworkCapabilities(network) ?: return false
+    return capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_INTERNET)
+}
+
+@Composable
+fun NoInternetDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onDismiss() },
+        title = { Text("No Internet") },
+        text = { Text("Connect to WiFi or turn on Mobile Data.") },
+        confirmButton = {
+            Button(onClick = onRetry) {
+                Text("Retry")
+            }
+        }
+    )
 }
