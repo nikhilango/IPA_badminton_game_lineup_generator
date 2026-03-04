@@ -41,6 +41,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.R
+import com.example.lineupgenerator.data.AppUiState
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
@@ -48,7 +49,7 @@ import com.google.firebase.ai.type.GenerativeBackend
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.Serializable
 @Composable
-fun ResultScreen(response: String) {
+fun ResultScreen(uiState: AppUiState) {
     var isLoading by remember { mutableStateOf(true) }
     var jsonResponse by remember {
         mutableStateOf(
@@ -59,19 +60,44 @@ fun ResultScreen(response: String) {
         )
     }
     val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-        .generativeModel("gemini-2.0-flash")
+        .generativeModel("gemini-3-flash-preview")
     val prompt = """
-    Return a JSON object only. No prose, no markdown formatting.
-    Fill out random names into each badminton game category
-    only enter the first names and if two players have to be inserted,
-    separate them with a comma and space
+    You are a badminton coach, who has the function to generate the best lineup.
+    Two teams will be playing against each other and the player names and their names from the own team will be provided.
+    Additionally context for the own team and for the opponents team will be provided. 
+    For each player there will be an ID which you can ignore, but the name, level (1-10) and gender have to be considered.
+    A game focus will also be provided, this will be a selection from the following games types:
+    Men's singles,
+    Women's singles,
+    Men's doubles,
+    Women's doubles,
+    Mixed doubles
     
-    MS1-3 is mens singles
+    MS1-3 is mens singles (1 strongest, 3 least strong)
     WS is women's singles
     MD is men's doubles
     XD is mixed doubles
-    for doubles please insert two names and not one
+    for doubles obviously insert two names and not one
     
+    Context from the current team:
+    Players:
+    ${uiState.players}
+    
+    Context of own team:
+    ${uiState.teamDetails.ownTeamContext}
+    
+    Context of opponents team:
+    ${uiState.teamDetails.opponentsTeamContext}
+
+    Game focus:
+    ${uiState.teamDetails.gameFocus}
+    
+    Some rules for creating the lineup:
+    A player can play a maximum of 2 games.
+    The men's singles games have to be assigned based on strength, so MS1 has to be the strongest
+    out of the three men's singles games and MS3 has to be the least strong out of the men's singles players.
+    
+    Return a JSON object only. No prose, no markdown formatting.
     Structure:
     {
       "lineups": [
@@ -90,21 +116,21 @@ fun ResultScreen(response: String) {
     LaunchedEffect(Unit) {
         try {
             isLoading = true
-            // jsonString = model.generateContent(prompt).text ?: ""
-            jsonString = """
+            jsonString = model.generateContent(prompt).text ?: ""
+            /*jsonString = """
             {
               "lineups": [
-                { "type": "MS1", "player": "Reus" },
-                { "type": "MS2", "player": "De Bruyne" },
-                { "type": "MS3", "player": "Modric" },
-                { "type": "WS",  "player": "Putellas" },
-                { "type": "MD",  "player": "Haaland, Mbappé" },
-                { "type": "WD",  "player": "Bonmatí, Bronze" },
-                { "type": "XD",  "player": "Bellingham, Williamson" }
+                { "type": "MS1", "player": "Axelsen" },
+                { "type": "MS2", "player": "Antonsen" },
+                { "type": "MS3", "player": "Vitidsarn" },
+                { "type": "WS",  "player": "Marin" },
+                { "type": "MD",  "player": "Liang, Wang" },
+                { "type": "WD",  "player": "Chen, Jia" },
+                { "type": "XD",  "player": "Zheng, Huang" }
               ],
-              "tips": "Focus on high clears to the backcourt to reset the rally. Ensure the MD pair maintains a front and back formation during attacks to maximize smash angles."
+              "tips": "Focus on high clears to the backcourt to reset the rally. Keep the MD pair in a front-and-back formation during attacks to maximize smash angles and maintain pressure at the net."
             }
-            """.trimIndent()
+            """.trimIndent()*/
             jsonResponse = parseResponse(jsonString)
         } catch (e: Exception) {
             Log.e("AI_DEBUG", "Gemini failed: ${e.message}", e)
@@ -191,14 +217,6 @@ fun ResultScreen(response: String) {
                 }
             }
         }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun ResultScreenPreview() {
-    LineupGeneratorTheme {
-        ResultScreen("")
     }
 }
 

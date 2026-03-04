@@ -112,7 +112,7 @@ class Navigator : ComponentActivity() {
                         }
                         composable(route = "result") {
                             ResultScreen(
-                                response = uiState.appData.response
+                                uiState = uiState
                             )
                         }
                     }
