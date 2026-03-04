@@ -33,6 +33,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -46,6 +47,7 @@ import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
 import com.google.firebase.Firebase
 import com.google.firebase.ai.ai
 import com.google.firebase.ai.type.GenerativeBackend
+import kotlinx.coroutines.delay
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.Serializable
 @Composable
@@ -132,6 +134,7 @@ fun ResultScreen(uiState: AppUiState) {
             }
             """.trimIndent()*/
             jsonResponse = parseResponse(jsonString)
+            // delay(2000)
         } catch (e: Exception) {
             Log.e("AI_DEBUG", "Gemini failed: ${e.message}", e)
         } finally {
@@ -255,6 +258,7 @@ fun TipsSkeletonComponent() {
         modifier = Modifier
             .fillMaxWidth()
             .height(200.dp)
+            .clip(MaterialTheme.shapes.medium)
             .background(shimmerEffect())
     ) {}
 }
