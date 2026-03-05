@@ -1,9 +1,11 @@
 package com.example.lineupgenerator
 
 import com.example.lineupgenerator.service.LineupService
+import kotlinx.coroutines.delay
 
 class FakeLineupService : LineupService {
     override suspend fun getLineup(prompt: String): String {
+        delay(1000)
         return """
                 {
                   "lineups": [
@@ -15,9 +17,7 @@ class FakeLineupService : LineupService {
                     { "type": "WD",  "player": "Chen, Jia" },
                     { "type": "XD",  "player": "Zheng, Huang" }
                   ],
-                  "tips": "Focus on high clears to the backcourt to reset the rally. 
-                  Keep the MD pair in a front-and-back formation during attacks to maximize smash 
-                  angles and maintain pressure at the net."
+                  "tips": "Focus on high clears to the backcourt to reset the rally."
                 }
                 """
     }

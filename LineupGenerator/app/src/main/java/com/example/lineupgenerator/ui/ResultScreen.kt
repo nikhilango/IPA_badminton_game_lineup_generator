@@ -38,6 +38,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.AppViewModel
@@ -198,7 +199,8 @@ fun PlayersSkeletonComponent() {
         typography.lineHeight.toDp()
     }
     Column(
-        modifier = Modifier.padding(start = 70.dp),
+        modifier = Modifier.padding(start = 70.dp).
+        testTag("players_skeleton"),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ){
         (1..7).forEach {
@@ -226,6 +228,7 @@ fun TipsSkeletonComponent() {
             .height(200.dp)
             .clip(MaterialTheme.shapes.medium)
             .background(shimmerEffect())
+            .testTag("tips_skeleton")
     ) {}
 }
 
