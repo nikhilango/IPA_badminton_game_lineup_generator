@@ -34,6 +34,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.isNameTooLong
@@ -122,7 +123,8 @@ fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange
             },
             placeholder = { Text("Enter Name")},
             shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.width(190.dp),
+            modifier = Modifier.width(190.dp)
+                .testTag("player_name_field_${id}"),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -137,13 +139,14 @@ fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange
             currentLevel = currentPlayer.level,
             onLevelSelected = { newLevel ->
                 onPlayerChange(currentPlayer.copy(level = newLevel))
-            })
+            },
+            id = id)
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun LevelDropdown(currentLevel: Int, onLevelSelected: (Int) -> Unit) {
+fun LevelDropdown(currentLevel: Int, onLevelSelected: (Int) -> Unit, id: Int) {
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
@@ -157,7 +160,8 @@ fun LevelDropdown(currentLevel: Int, onLevelSelected: (Int) -> Unit) {
                     MaterialTheme.shapes.small
                 )
                 .padding(horizontal = 16.dp, vertical = 18.dp)
-                .clickable { expanded = true },
+                .clickable { expanded = true }
+                .testTag("level_dropdown_${id}"),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
