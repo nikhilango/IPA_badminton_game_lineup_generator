@@ -14,32 +14,32 @@ class ContextValidationTest {
         TeamDetails(ownTeamContext = own, opponentsTeamContext = opp, gameFocus = "Mixed Doubles")
 
     @Test
-    fun `isOwnContextTooShort returns true when context is under 15 chars`() {
+    fun test_is_own_context_too_short_returns_true_under_15_chars() {
         val details = createDetails(own = "Too short")
         assertTrue(isOwnContextTooShort(details))
     }
 
     @Test
-    fun `isOwnContextTooShort returns false when context is exactly 15 chars`() {
+    fun test_is_own_context_too_short_returns_false_at_exactly_15_chars() {
         val details = createDetails(own = "123456789012345")
         assertFalse(isOwnContextTooShort(details))
     }
 
     @Test
-    fun `isOwnContextTooLong returns true when context exceeds 550 chars`() {
+    fun test_is_own_context_too_long_returns_true_over_550_chars() {
         val longString = "a".repeat(551)
         val details = createDetails(own = longString)
         assertTrue(isOwnContextTooLong(details))
     }
 
     @Test
-    fun `isOpponentsContextTooShort returns true for blank strings`() {
+    fun test_is_opponents_context_too_short_returns_false_for_blank_strings() {
         val details = createDetails(opp = "   ")
         assertFalse(isOpponentsContextTooShort(details))
     }
 
     @Test
-    fun `isContextValid returns true when both contexts are in perfect range`() {
+    fun test_is_context_valid_returns_true_in_perfect_range() {
         val details = createDetails(
             own = "Our team is strong at the net.",
             opp = "They have a very good mixed doubles pair."
@@ -48,7 +48,7 @@ class ContextValidationTest {
     }
 
     @Test
-    fun `isContextValid returns false if even one context is too long`() {
+    fun test_is_context_valid_returns_false_if_one_context_is_too_long() {
         val details = createDetails(
             own = "Our team is strong at the net.",
             opp = "a".repeat(600)
