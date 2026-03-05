@@ -5,19 +5,16 @@
       <SelectionState runConfigName="app">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="test_incomplete_valid_entry_sequence()">
+      <SelectionState runConfigName="test_out_of_bounds_length_validation()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="test_complete_invalid_entry_sequence()">
+      <SelectionState runConfigName="ContextInputScreenIntegrationTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="test_incomplete_invalid_entry_sequence()">
+      <SelectionState runConfigName="ResultScreenIntegrationTest">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
-      <SelectionState runConfigName="test_single_char_fails_but_empty_field_is_ignored()">
-        <option name="selectionMode" value="DROPDOWN" />
-      </SelectionState>
-      <SelectionState runConfigName="test_boundary_length_validation()">
+      <SelectionState runConfigName="test_dropdown_selection_updates_ui_text()">
         <option name="selectionMode" value="DROPDOWN" />
       </SelectionState>
     </selectionStates>

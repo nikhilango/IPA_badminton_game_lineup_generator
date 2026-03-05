@@ -27,6 +27,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.TeamDetails
 import com.example.lineupgenerator.data.isOpponentsContextTooLong
@@ -77,7 +78,7 @@ fun ContextInputScreen(
             },
             placeholder = { Text("Max prefers to play mixed...")},
             shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.height(190.dp).fillMaxWidth(),
+            modifier = Modifier.height(190.dp).fillMaxWidth().testTag("own_context_field"),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -111,7 +112,7 @@ fun ContextInputScreen(
             },
             placeholder = { Text("Their men's doubles pair is very strong...")},
             shape = MaterialTheme.shapes.medium,
-            modifier = Modifier.height(190.dp).fillMaxWidth(),
+            modifier = Modifier.height(190.dp).fillMaxWidth().testTag("opponents_context_field"),
             colors = TextFieldDefaults.colors(
                 focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
                 unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant,
@@ -139,7 +140,8 @@ fun DropdownSelection(teamDetails: TeamDetails, onTeamDetailsChange: (TeamDetail
         modifier = Modifier.width(210.dp)
     ) {
         OutlinedTextField(
-            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable),
+            modifier = Modifier.menuAnchor(MenuAnchorType.PrimaryNotEditable)
+                .testTag("game_focus_dropdown"),
             readOnly = true,
             value = teamDetails.gameFocus,
             onValueChange = {},
