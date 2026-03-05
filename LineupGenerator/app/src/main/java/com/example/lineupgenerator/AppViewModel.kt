@@ -10,15 +10,12 @@ import com.example.lineupgenerator.data.AppData
 import com.example.lineupgenerator.data.AppUiState
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.TeamDetails
+import com.example.lineupgenerator.service.LineupService
 import com.example.lineupgenerator.ui.LineupResponse
 import com.example.lineupgenerator.ui.parseResponse
-import com.google.firebase.Firebase
-import com.google.firebase.ai.ai
-import com.google.firebase.ai.type.GenerativeBackend
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-class AppViewModel : ViewModel() {
+class AppViewModel(val service: LineupService) : ViewModel() {
     var uiState by mutableStateOf(
         AppUiState(
             players = (1..6).map { Player(it, "", 1, "m") } +
@@ -68,17 +65,14 @@ class AppViewModel : ViewModel() {
         if (prompt == lastPrompt) {
             return
         }
-        val model = Firebase.ai(backend = GenerativeBackend.googleAI())
-            .generativeModel("gemini-3-flash-preview")
         viewModelScope.launch {
             try {
                 isLoading = true
 
-                jsonString = model.generateContent(prompt).text ?: ""
+                jsonString = service.getLineup(prompt)
                 Log.i("AI_DEBUG", "Request sent successfully")
-
                 val response = parseResponse(jsonString)
-                uiState = uiState.copy(appData = AppData(response))
+                updateResponse(response)
 
                 lastPrompt = prompt
                 // delay(2000)

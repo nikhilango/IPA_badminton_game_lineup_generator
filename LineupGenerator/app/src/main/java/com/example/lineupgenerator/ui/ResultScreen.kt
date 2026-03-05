@@ -51,14 +51,6 @@ import kotlinx.serialization.Serializable
 @Composable
 fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
     val scrollState = rememberScrollState()
-    var jsonResponse by remember {
-        mutableStateOf(
-            LineupResponse(
-                lineups = emptyList(),
-                tips = ""
-            )
-        )
-    }
     val prompt = """
     You are a badminton coach, who has the function to generate the best lineup.
     Two teams will be playing against each other and the player names and their names from the own team will be provided.

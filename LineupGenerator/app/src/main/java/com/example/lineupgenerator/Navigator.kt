@@ -30,6 +30,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lineupgenerator.ui.PlayerInputScreen
 import androidx.navigation.compose.NavHost
@@ -39,7 +41,7 @@ import androidx.navigation.compose.rememberNavController
 import com.example.lineupgenerator.data.lineupDetailsCorrect
 import com.example.lineupgenerator.data.playerNamesCorrect
 import com.example.lineupgenerator.data.isContextValid
-import com.example.lineupgenerator.AppViewModel
+import com.example.lineupgenerator.service.GeminiLineupService
 import com.example.lineupgenerator.ui.ContextInputScreen
 import com.example.lineupgenerator.ui.ResultScreen
 import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
@@ -51,7 +53,13 @@ class Navigator : ComponentActivity() {
         setContent {
             LineupGeneratorTheme {
                 val navController = rememberNavController()
-                val viewModel: AppViewModel = viewModel()
+                val viewModel: AppViewModel = viewModel(
+                    factory = object : ViewModelProvider.Factory {
+                        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                            return AppViewModel(GeminiLineupService()) as T
+                        }
+                    }
+                )
                 var showNoNetworkDialog by remember { mutableStateOf(false) }
                 var showIncorrectLineupDialog by remember { mutableStateOf(false) }
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
