@@ -51,7 +51,6 @@ import kotlinx.serialization.Serializable
 @Composable
 fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
     val scrollState = rememberScrollState()
-    var isLoading by remember { mutableStateOf(true) }
     var jsonResponse by remember {
         mutableStateOf(
             LineupResponse(
@@ -148,7 +147,7 @@ fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
                 Text("XD", style = MaterialTheme.typography.titleLarge)
 
             }
-            if (isLoading) {
+            if (appViewModel.isLoading) {
                 PlayersSkeletonComponent()
             } else {
                 Column(
@@ -172,7 +171,7 @@ fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
                     .padding(top = 5.dp)
             )
         }
-        if (isLoading) {
+        if (appViewModel.isLoading) {
             TipsSkeletonComponent()
         } else {
             Surface(

@@ -49,7 +49,7 @@ class AppViewModel : ViewModel() {
     }
 
 
-    val jsonString = """
+    /*val jsonString = """
                 {
                   "lineups": [
                     { "type": "MS1", "player": "Axelsen" },
@@ -62,23 +62,26 @@ class AppViewModel : ViewModel() {
                   ],
                   "tips": "Focus on high clears to the backcourt to reset the rally. Keep the MD pair in a front-and-back formation during attacks to maximize smash angles and maintain pressure at the net."
                 }
-                """.trimIndent()
-
+                """.trimIndent()*/
+    var jsonString = ""
     fun generateLineup(prompt: String) {
+        if (prompt == lastPrompt) {
+            return
+        }
         val model = Firebase.ai(backend = GenerativeBackend.googleAI())
             .generativeModel("gemini-3-flash-preview")
         viewModelScope.launch {
             try {
                 isLoading = true
 
-                // jsonString = model.generateContent(prompt).text ?: ""
+                jsonString = model.generateContent(prompt).text ?: ""
                 Log.i("AI_DEBUG", "Request sent successfully")
 
                 val response = parseResponse(jsonString)
                 uiState = uiState.copy(appData = AppData(response))
 
-                lastPrompt = jsonString
-                delay(2000)
+                lastPrompt = prompt
+                // delay(2000)
             } catch (e: Exception) {
                 Log.e("AI_DEBUG", "Gemini failed: ${e.message}", e)
             } finally {
