@@ -34,6 +34,11 @@ fun playerNamesCorrect(players: List<Player>): Boolean {
     return invalidNames == 0
 }
 
+fun hasDuplicateNames(players: List<Player>): Boolean {
+    val names = players.map { it.name.trim().lowercase() }.filter { it.isNotEmpty() }
+    return names.size != names.toSet().size
+}
+
 
 // second screen
 const val minContextLength = 15

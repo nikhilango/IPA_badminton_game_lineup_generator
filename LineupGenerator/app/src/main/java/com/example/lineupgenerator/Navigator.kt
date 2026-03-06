@@ -38,6 +38,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.example.lineupgenerator.data.hasDuplicateNames
 import com.example.lineupgenerator.data.lineupDetailsCorrect
 import com.example.lineupgenerator.data.playerNamesCorrect
 import com.example.lineupgenerator.data.isContextValid
@@ -62,6 +63,7 @@ class Navigator : ComponentActivity() {
                 )
                 var showNoNetworkDialog by remember { mutableStateOf(false) }
                 var showIncorrectLineupDialog by remember { mutableStateOf(false) }
+                var showDuplicateNamesDialog by remember { mutableStateOf(false) }
                 val navBackStackEntry by navController.currentBackStackEntryAsState()
                 val currentRoute = navBackStackEntry?.destination?.route
                 val context = LocalContext.current
@@ -95,8 +97,16 @@ class Navigator : ComponentActivity() {
                                     onClick = {
                                         if (playerNamesCorrect(viewModel.uiState.players)){
                                             if (lineupDetailsCorrect(viewModel.uiState.players)) {
-                                                navController.navigate("contextInput")
-                                                Log.i("VALIDATION", "Lineup valid")
+                                                if (!hasDuplicateNames(viewModel.uiState.players)) {
+                                                    navController.navigate("contextInput")
+                                                    Log.i("VALIDATION",
+                                                        "No duplicate name")
+                                                } else{
+                                                    showDuplicateNamesDialog = true
+                                                    Log.e("VALIDATION",
+                                                        "Duplicate names")
+
+                                                }
                                             } else {
                                                 showIncorrectLineupDialog = true
                                                 Log.e("VALIDATION", "Lineup invalid")
@@ -185,6 +195,13 @@ class Navigator : ComponentActivity() {
                             }
                         )
                     }
+                    if(showDuplicateNamesDialog) {
+                        DuplicateNamesDialog(
+                            onDismiss = {
+                                showDuplicateNamesDialog = false
+                            }
+                        )
+                    }
                 }
             }
         }
@@ -215,7 +232,22 @@ fun IncorrectLineupDialog(onDismiss: () -> Unit) {
         confirmButton = {
             Button(onClick = onDismiss) {
                 Text("Got it")
-                Log.i("BUTTONS", "Got it button pressed")
+                Log.i("BUTTONS", "IncorrectLineupDialog - Got it button pressed")
+            }
+        }
+    )
+}
+
+@Composable
+fun DuplicateNamesDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = { onDismiss() },
+        title = { Text("Duplicate players") },
+        text = { Text("Enter unique names for each of the players") },
+        confirmButton = {
+            Button(onClick = onDismiss) {
+                Text("Got it")
+                Log.i("BUTTONS", "DuplicateNamesDialog - Got it button pressed")
             }
         }
     )
