@@ -96,11 +96,18 @@ class Navigator : ComponentActivity() {
                                         if (playerNamesCorrect(viewModel.uiState.players)){
                                             if (lineupDetailsCorrect(viewModel.uiState.players)) {
                                                 navController.navigate("contextInput")
+                                                Log.i("VALIDATION", "Lineup valid")
                                             } else {
                                                 showIncorrectLineupDialog = true
+                                                Log.e("VALIDATION", "Lineup invalid")
                                             }
+                                        } else {
+                                            Log.e("VALIDATION", "Player names " +
+                                                    "invalid")
                                         }
                                         Log.i("BUTTONS", "Next button pressed")
+                                        Log.i("USER_ENTRY", "Entered players and " +
+                                                "levels: ${viewModel.uiState.players}")
                                     }
                                 ) {
                                     Text("Next")
@@ -110,11 +117,19 @@ class Navigator : ComponentActivity() {
                                     if (isContextValid(viewModel.uiState.teamDetails)) {
                                         if (isNetworkAvailable(context)) {
                                             navController.navigate("result")
+                                            Log.i("VALIDATION", "Network connection " +
+                                                    "available")
                                         } else {
                                             showNoNetworkDialog = true
+                                            Log.e("VALIDATION", "No network connection")
                                         }
+                                        Log.i("VALIDATION", "Context valid")
+                                    } else {
+                                        Log.e("VALIDATION", "Context invalid")
                                     }
                                     Log.i("BUTTONS", "Generate button pressed")
+                                    Log.i("USER_ENTRY", "Entered context" +
+                                            " and game focus: ${viewModel.uiState.teamDetails}")
                                 }) {
                                     Text("Generate")
                                 }
@@ -185,6 +200,7 @@ fun NoInternetDialog(onRetry: () -> Unit, onDismiss: () -> Unit) {
         confirmButton = {
             Button(onClick = onRetry) {
                 Text("Retry")
+                Log.i("BUTTONS", "Retry button pressed")
             }
         }
     )
@@ -199,6 +215,7 @@ fun IncorrectLineupDialog(onDismiss: () -> Unit) {
         confirmButton = {
             Button(onClick = onDismiss) {
                 Text("Got it")
+                Log.i("BUTTONS", "Got it button pressed")
             }
         }
     )

@@ -1,5 +1,6 @@
 package com.example.lineupgenerator.ui
 
+import android.util.Log
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -93,9 +94,12 @@ fun ContextInputScreen(
         TextField(
             value = teamDetails.opponentsTeamContext,
             onValueChange = { newOpponentsTeamContext ->
-                onTeamDetailsChange(teamDetails.copy(opponentsTeamContext = newOpponentsTeamContext))
+                onTeamDetailsChange(teamDetails.copy(
+                    opponentsTeamContext = newOpponentsTeamContext
+                ))
             },
-            isError = isOpponentsContextTooLong(teamDetails) || isOpponentsContextTooShort(teamDetails),
+            isError = isOpponentsContextTooLong(teamDetails) ||
+                    isOpponentsContextTooShort(teamDetails),
             supportingText = {
                 if (isOpponentsContextTooLong(teamDetails)) {
                     Text(
@@ -131,7 +135,8 @@ fun ContextInputScreen(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun DropdownSelection(teamDetails: TeamDetails, onTeamDetailsChange: (TeamDetails) -> Unit) {
-    val options = listOf("Men's Singles", "Men's Doubles", "Women's Singles", "Women's Doubles", "Mixed Doubles")
+    val options = listOf("Men's Singles", "Men's Doubles", "Women's Singles", "Women's Doubles",
+        "Mixed Doubles")
     var expanded by remember { mutableStateOf(false) }
 
     ExposedDropdownMenuBox(
@@ -160,6 +165,7 @@ fun DropdownSelection(teamDetails: TeamDetails, onTeamDetailsChange: (TeamDetail
                     onClick = {
                         onTeamDetailsChange(teamDetails.copy(gameFocus = selectionOption))
                         expanded = false
+                        Log.i("USER_ENTRY", "Focus selected: $selectionOption")
                     },
                     contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding,
                 )

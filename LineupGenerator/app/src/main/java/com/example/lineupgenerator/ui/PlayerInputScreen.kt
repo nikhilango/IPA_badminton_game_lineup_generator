@@ -1,5 +1,6 @@
 package com.example.lineupgenerator.ui
 
+import android.util.Log
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -183,6 +184,7 @@ fun LevelDropdown(currentLevel: Int, onLevelSelected: (Int) -> Unit, id: Int) {
                     onClick = {
                         onLevelSelected(number)
                         expanded = false
+                        Log.i("USER_ENTRY", "Selected level: $number")
                     },
                     contentPadding = ExposedDropdownMenuDefaults.ItemContentPadding
                 )
