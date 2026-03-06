@@ -7,11 +7,16 @@ const val maxNameLength = 10
 
 
 fun isNameTooShort(currentPlayer: Player): Boolean {
-    return currentPlayer.name.isNotBlank() && currentPlayer.name.length < minNameLength
+    return currentPlayer.name.isNotBlank() && !currentPlayer.name.any {it.isDigit()}
+            && currentPlayer.name.length < minNameLength
 }
 
 fun isNameTooLong(currentPlayer: Player): Boolean {
     return currentPlayer.name.isNotBlank() && currentPlayer.name.length > maxNameLength
+}
+
+fun nameHasNumber(currentPlayer: Player): Boolean {
+    return currentPlayer.name.any {it.isDigit()}
 }
 
 fun lineupDetailsCorrect(players: List<Player>): Boolean {
@@ -23,7 +28,8 @@ fun lineupDetailsCorrect(players: List<Player>): Boolean {
 
 fun playerNamesCorrect(players: List<Player>): Boolean {
     val invalidNames = players.count {
-        isNameTooShort(it) || isNameTooLong(it)
+        isNameTooShort(it) || isNameTooLong(it) ||
+                nameHasNumber(it)
     }
     return invalidNames == 0
 }

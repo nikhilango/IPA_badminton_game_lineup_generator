@@ -42,6 +42,7 @@ import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.isNameTooLong
 import com.example.lineupgenerator.data.isNameTooShort
+import com.example.lineupgenerator.data.nameHasNumber
 
 @Composable
 fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit) {
@@ -112,17 +113,24 @@ fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange
             singleLine = true,
             maxLines = 1,
             keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            isError = isNameTooShort(currentPlayer) || isNameTooLong(currentPlayer),
+            isError = isNameTooShort(currentPlayer) || isNameTooLong(currentPlayer) ||
+                    nameHasNumber(currentPlayer),
             supportingText = {
                 if (isNameTooShort(currentPlayer)) {
                     Text(
-                        text = "Name must be at least 2 characters",
+                        text = "Name must be at least 2 characters long",
                         color = MaterialTheme.colorScheme.error
                     )
                 }
                 if (isNameTooLong(currentPlayer)) {
                     Text(
                         text = "Name must shorter than 10 characters",
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                if (nameHasNumber(currentPlayer)) {
+                    Text(
+                        text = "Name can't have a number",
                         color = MaterialTheme.colorScheme.error
                     )
                 }
