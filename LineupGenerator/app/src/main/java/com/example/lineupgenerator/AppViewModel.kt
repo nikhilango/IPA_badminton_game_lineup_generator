@@ -32,6 +32,8 @@ class AppViewModel(val service: LineupService) : ViewModel() {
     private var lastPrompt = ""
     var isLoading by mutableStateOf(false)
 
+    var hasError by mutableStateOf(false)
+
     fun updatePlayer(updatedPlayer: Player) {
         val newPlayerList = uiState.players.map {
             if (it.id == updatedPlayer.id) updatedPlayer else it
@@ -77,13 +79,17 @@ class AppViewModel(val service: LineupService) : ViewModel() {
                 updateResponse(response)
 
                 lastPrompt = prompt
-                // delay(2000)
             } catch (e: Exception) {
                 Log.e("AI_DEBUG", "Gemini failed: ${e.message}", e)
+                hasError = true
             } finally {
                 isLoading = false
             }
         }
+    }
+
+    fun clearError() {
+        hasError = false
     }
 
     fun updateResponse(newResponse: LineupResponse) {

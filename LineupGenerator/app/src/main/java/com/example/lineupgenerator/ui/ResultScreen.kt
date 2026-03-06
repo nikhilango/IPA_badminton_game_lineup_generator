@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -100,6 +102,19 @@ fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
     """.trimIndent()
     LaunchedEffect(Unit) {
         appViewModel.generateLineup(prompt)
+    }
+
+    if (appViewModel.hasError) {
+        AlertDialog(
+            onDismissRequest = { appViewModel.clearError() },
+            title = { Text("Generation Failed") },
+            text = { Text("Gemini failed to process the lineup") },
+            confirmButton = {
+                Button(onClick = { appViewModel.clearError() }) {
+                    Text("Ok")
+                }
+            }
+        )
     }
 
     Column(modifier = Modifier
@@ -258,9 +273,6 @@ fun parseResponse(jsonString: String): LineupResponse {
     return Json.decodeFromString<LineupResponse>(cleanedJson)
 }
 
-fun generateLineup(prompt: String) {
-
-}
 
 @Serializable
 data class LineupResponse(
