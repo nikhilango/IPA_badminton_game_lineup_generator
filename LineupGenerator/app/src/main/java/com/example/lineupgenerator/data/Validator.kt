@@ -40,7 +40,8 @@ fun isOwnContextTooLong(teamDetails: TeamDetails): Boolean {
 
 fun isOpponentsContextTooLong(teamDetails: TeamDetails): Boolean {
     val isOpponentsTeamContextNotBlank = teamDetails.opponentsTeamContext.isNotBlank()
-    return isOpponentsTeamContextNotBlank && teamDetails.opponentsTeamContext.length > maxContextLength
+    return isOpponentsTeamContextNotBlank &&
+            teamDetails.opponentsTeamContext.length > maxContextLength
 }
 
 fun isOwnContextTooShort(teamDetails: TeamDetails): Boolean {
@@ -50,7 +51,8 @@ fun isOwnContextTooShort(teamDetails: TeamDetails): Boolean {
 
 fun isOpponentsContextTooShort(teamDetails: TeamDetails): Boolean {
     val isOpponentsTeamContextNotBlank = teamDetails.opponentsTeamContext.isNotBlank()
-    return isOpponentsTeamContextNotBlank && teamDetails.opponentsTeamContext.length < minContextLength
+    return isOpponentsTeamContextNotBlank &&
+            teamDetails.opponentsTeamContext.length < minContextLength
 }
 
 fun isContextValid(teamDetails: TeamDetails): Boolean {

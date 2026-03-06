@@ -57,7 +57,9 @@ class AppViewModel(val service: LineupService) : ViewModel() {
                     { "type": "WD",  "player": "Chen, Jia" },
                     { "type": "XD",  "player": "Zheng, Huang" }
                   ],
-                  "tips": "Focus on high clears to the backcourt to reset the rally. Keep the MD pair in a front-and-back formation during attacks to maximize smash angles and maintain pressure at the net."
+                  "tips": "Focus on high clears to the backcourt to reset the rally. Keep the MD
+                  pair in a front-and-back formation during attacks to maximize smash angles and
+                  maintain pressure at the net."
                 }
                 """.trimIndent()*/
     var jsonString = ""

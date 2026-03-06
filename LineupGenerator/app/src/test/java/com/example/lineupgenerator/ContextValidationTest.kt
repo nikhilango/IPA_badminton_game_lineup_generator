@@ -10,7 +10,8 @@ import junit.framework.TestCase.assertTrue
 import org.junit.Test
 
 class ContextValidationTest {
-    private fun createDetails(own: String = "Valid context length", opp: String = "Valid context length") =
+    private fun createDetails(own: String = "Valid context length",
+                              opp: String = "Valid context length") =
         TeamDetails(ownTeamContext = own, opponentsTeamContext = opp, gameFocus = "Mixed Doubles")
 
     @Test

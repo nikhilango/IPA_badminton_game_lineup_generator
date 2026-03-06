@@ -1,15 +1,8 @@
 package com.example.lineupgenerator
 
-import androidx.activity.ComponentActivity
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onChild
 import androidx.compose.ui.test.onChildAt
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -17,13 +10,8 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performTextReplacement
-import androidx.test.core.app.ActivityScenario
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.lineupgenerator.data.Player
-import com.example.lineupgenerator.ui.PlayerInputScreen
-import com.example.lineupgenerator.ui.theme.LineupGeneratorTheme
-import org.junit.After
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -155,7 +143,8 @@ class PlayerInputScreenIntegrationTest {
         composeTestRule.onNodeWithTag("player_name_field_1").performTextInput("A")
         composeTestRule.onNodeWithText("Name must be at least 2 characters").assertIsDisplayed()
 
-        composeTestRule.onNodeWithTag("player_name_field_1").performTextReplacement("")
+        composeTestRule.onNodeWithTag("player_name_field_1")
+            .performTextReplacement("")
 
         composeTestRule.onNodeWithText("Name must be at least 2 characters").assertDoesNotExist()
     }
