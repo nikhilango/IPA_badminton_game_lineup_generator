@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.Player
 import com.example.lineupgenerator.data.isNameTooLong
@@ -107,6 +109,9 @@ fun NameLevelPair(id: Int, gender: String, players: List<Player>, onPlayerChange
             onValueChange = { newName ->
                 onPlayerChange(currentPlayer.copy(name = newName))
             },
+            singleLine = true,
+            maxLines = 1,
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             isError = isNameTooShort(currentPlayer) || isNameTooLong(currentPlayer),
             supportingText = {
                 if (isNameTooShort(currentPlayer)) {

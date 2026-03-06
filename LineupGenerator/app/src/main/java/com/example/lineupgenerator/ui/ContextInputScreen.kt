@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -29,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.example.lineupgenerator.data.TeamDetails
 import com.example.lineupgenerator.data.isOpponentsContextTooLong
@@ -62,6 +64,7 @@ fun ContextInputScreen(
             onValueChange = { newOwnTeamContext ->
                 onTeamDetailsChange(teamDetails.copy(ownTeamContext = newOwnTeamContext))
             },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             isError = isOwnContextTooLong(teamDetails) || isOwnContextTooShort(teamDetails),
             supportingText = {
                 if (isOwnContextTooLong(teamDetails)) {
@@ -98,6 +101,7 @@ fun ContextInputScreen(
                     opponentsTeamContext = newOpponentsTeamContext
                 ))
             },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
             isError = isOpponentsContextTooLong(teamDetails) ||
                     isOpponentsContextTooShort(teamDetails),
             supportingText = {
