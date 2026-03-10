@@ -150,7 +150,10 @@ class Navigator : ComponentActivity() {
                     NavHost(
                         navController = navController,
                         startDestination = "playerInput",
-                        modifier = Modifier.padding(innerPadding)
+                        modifier = Modifier.padding(
+                            bottom = innerPadding.calculateBottomPadding(), // Protect the bottom bar
+                            top = 0.dp // GO ALL THE WAY TO THE TOP 🚀
+                        )
                     ){
                         composable(route = "playerInput") {
                             PlayerInputScreen(

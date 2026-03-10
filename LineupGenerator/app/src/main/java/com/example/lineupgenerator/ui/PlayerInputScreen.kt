@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
@@ -49,9 +50,10 @@ fun PlayerInputScreen(players: List<Player>, onPlayerChange: (Player) -> Unit) {
     val scrollState = rememberScrollState()
 
     Column(modifier = Modifier.
-    fillMaxSize().
-    padding(all = 15.dp).
-    verticalScroll(scrollState),
+    fillMaxSize()
+    .padding(all = 15.dp)
+    .verticalScroll(scrollState)
+    .statusBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         Text("Lineup Generator",

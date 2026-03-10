@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -50,9 +51,11 @@ fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
     val scrollState = rememberScrollState()
     val prompt = """
     You are a badminton coach, who has the function to generate the best lineup.
-    Two teams will be playing against each other and the player names and their names from the own team will be provided.
+    Two teams will be playing against each other and the player names and their names from the own 
+    team will be provided.
     Additionally context for the own team and for the opponents team will be provided. 
-    For each player there will be an ID which you can ignore, but the name, level (1-10) and gender have to be considered.
+    For each player there will be an ID which you can ignore, but the name, level (1-10) and gender 
+    have to be considered.
     A game focus will also be provided, this will be a selection from the following games types:
     Men's singles,
     Women's singles,
@@ -83,7 +86,8 @@ fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
     Some rules for creating the lineup:
     A player can play a maximum of 2 games.
     The men's singles games have to be assigned based on strength, so MS1 has to be the strongest
-    out of the three men's singles games and MS3 has to be the least strong out of the men's singles players.
+    out of the three men's singles games and MS3 has to be the least strong out of the men's singles
+    players.
     
     Return a JSON object only. No prose, no markdown formatting.
     Structure:
@@ -119,8 +123,9 @@ fun ResultScreen(uiState: AppUiState, appViewModel: AppViewModel) {
 
     Column(modifier = Modifier
         .fillMaxSize()
-        .padding(all = 15.dp).
-        verticalScroll(scrollState),
+        .padding(all = 15.dp)
+        .verticalScroll(scrollState)
+        .statusBarsPadding(),
         verticalArrangement = Arrangement.spacedBy(15.dp)
     ) {
         Text(
